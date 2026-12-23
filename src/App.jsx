@@ -59,7 +59,6 @@ const CERTIFICATIONS = [
     id: "aws-tech-essentials",
     image: "/images/AWS_Technical Esentials.jpg",
     thumb: "/images/AWS.png",
-    code: "CERT // 01",
     title: "AWS Technical Essentials (Instruktur Indonesia)",
     issuer: "AWS Training & Certification",
     shortPenerbit: "AWS",
@@ -83,7 +82,6 @@ const CERTIFICATIONS = [
     id: "aws-cp-essentials",
     image: "/images/Sertif_AWS_Cloud_Practitionerr.png",
     thumb: "/images/AWS.png",
-    code: "CERT // 02",
     title: "AWS Cloud Practitioner Essentials",
     issuer: "AWS Training & Certification",
     shortPenerbit: "AWS",
@@ -105,7 +103,6 @@ const CERTIFICATIONS = [
     id: "ibm-cyber-fundamentals",
     image: "/images/IBM_Cybersecurty_Fundamentals.png",
     thumb: "/images/IBM.png",
-    code: "CERT // 03",
     title: "Cybersecurity Fundamentals",
     issuer: "IBM SkillsBuild",
     shortPenerbit: "IBM",
@@ -127,7 +124,6 @@ const CERTIFICATIONS = [
     id: "cisco-intro-cyber",
     image: "/images/Introduction_to_Cybersecurity_certificate.png",
     thumb: "/images/cisco.png",
-    code: "CERT // 04",
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -149,7 +145,6 @@ const CERTIFICATIONS = [
     id: "cisco-networking-basics",
     image: "/images/Networking_Basics_certificate.png",
     thumb: "/images/cisco.png",
-    code: "CERT // 05",
     title: "Networking Basics",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -171,7 +166,6 @@ const CERTIFICATIONS = [
     id: "cisco-python-1",
     image: "/images/Python_Essentials_1_certificate_.png",
     thumb: "/images/cisco.png",
-    code: "CERT // 06",
     title: "Python Essentials 1",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -2044,7 +2038,7 @@ function CertificateModal({ cert, isLight, previewRef, onTutup, onVerify }) {
               className="text-[10px] uppercase tracking-editorial"
               style={{ color: "var(--accent-gold)" }}
             >
-              {cert.code} · {cert.status}
+              {cert.status}
             </p>
             <h3
               id="cert-modal-title"
