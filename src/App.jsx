@@ -3245,12 +3245,6 @@ export default function App() {
           >
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  PEMBELAJARAN TERVERIFIKASI // 02
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   SERTIFIKAT &amp; KREDENSIAL
                 </h2>
@@ -3361,12 +3355,6 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  SENJATA MALAM // 03
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   KEAHLIAN & TOOLS
                 </h2>
@@ -3468,12 +3456,6 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  BERKAS PILIHAN // 04
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   PROYEK SELESAI
                 </h2>
