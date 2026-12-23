@@ -397,8 +397,8 @@ const SOCIALS = [
   },
   {
     label: "Instagram",
-    handle: "sab|l",
-    href: "#contact",
+    handle: "@sab1l_11",
+    href: "https://www.instagram.com/sab1l_11/",
     type: "instagram",
   },
 ];
