@@ -197,8 +197,8 @@ const SKILLS = [
     name: "Cloud & VPS",
     discipline: "Infrastruktur",
     icon: "cloud",
-    items: ["AWS", "Ubuntu VPS", "Nginx", "Certbot SSL"],
-    note: "Menjalankan layanan self-hosted di balik reverse proxy Nginx dengan TLS otomatis.",
+    items: ["AWS", "Ubuntu VPS", "Caddy", "Auto HTTPS"],
+    note: "Menjalankan layanan self-hosted di balik reverse proxy Caddy dengan TLS otomatis.",
   },
   {
     index: "02",
@@ -235,8 +235,8 @@ const PROJECTS = [
     category: "Mobile & Backend",
     title: "Σ-Music (Android Streaming)",
     description:
-      "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Nginx dan Certbot SSL.",
-    tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Nginx"],
+      "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Caddy dan Auto HTTPS.",
+    tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Caddy"],
     liveUrl:
       "https://www.mediafire.com/file/cm92a9a0mk30wz8/Sigma-Music-v1.1-debug.apk/file",
     githubUrl: "https://github.com/N0CT1C-S/bot.git",
@@ -252,7 +252,7 @@ const PROJECTS = [
     title: "Nextcloud Personal Cloud",
     description:
       "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
-    tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
+    tech: ["Nextcloud", "Ubuntu Server", "Caddy", "SSL/TLS"],
     githubUrl: "https://github.com/N0CT1C-S/Private-Cloud.git",
     motif: "eclipse",
     featured: false,
@@ -352,7 +352,7 @@ const PROJECTS = [
     category: "Dokumentasi & Catatan",
     title: "Dokumentasi Code",
     description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
-    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
+    tech: ["Markdown", "Linux", "Caddy", "Self-Hosted"],
     githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
     motif: "eclipse",
     featured: false,
@@ -462,7 +462,7 @@ function TypewriterText({ phrases, start = true }) {
 const PROJECT_DETAILS = {
   "sigma-music": {
     architecture:
-      "Android (Kotlin) → HTTPS Nginx Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
+      "Android (Kotlin) → HTTPS Caddy Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
     highlights: [
       "Streaming audio dari backend self-hosted dengan caching genre di memori.",
       "Diamankan SSL/TLS otomatis menggunakan Certbot dan firewall UFW.",
