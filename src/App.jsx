@@ -25,12 +25,11 @@ const SITE = {
   fullName: "Muhammad Sabilillah Ramadhan",
   nickname: "Sabil",
   email: "mr3643801@gmail.com",
-  heroHeadingLines: ["MEMBANGUN", "INFRASTRUKTUR CLOUD."],
-  roleSubtitle: "Cloud Engineering | Keamanan Siber | Jaringan",
-  heroDescription:
-    "Muhammad Sabilillah Ramadhan — membangun infrastruktur Linux yang tangguh, sistem web self-hosted, dan praktik laboratorium keamanan siber dari Cirebon, Indonesia. Dirancang dengan disiplin, kontras, dan presisi.",
+  heroHeadingLines: ["MENGAMANKAN", "SISTEM & DEVOPS."],
+  roleSubtitle: "Cybersecurity | DevOps | Linux Infrastructure",
+  heroDescription: "Muhammad Sabilillah Ramadhan — fokus pada keamanan siber, otomasi DevOps, dan pengelolaan infrastruktur Linux dari Cirebon, Indonesia.",
   copyrightName: "Muhammad Sabilillah Ramadhan",
-  footerTagline: "INFRASTRUKTUR, JARINGAN & KEAMANAN SIBER.",
+  footerTagline: "CYBERSECURITY, DEVOPS & LINUX INFRASTRUCTURE.",
 };
 
 const NAV_LINKS = [
@@ -46,13 +45,13 @@ const ABOUT = {
   eyebrow: "DOSSIER // 01",
   heading: "PROFIL & LATAR BELAKANG",
   intro:
-    "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem yang bekerja secara presisi—menghilangkan kompleksitas berlebih hingga hanya tersisa struktur, ketahanan, dan kejelasan.",
+    "Saya fokus membangun infrastruktur yang aman, terotomasi, dan tahan uji—menggabungkan prinsip DevOps dengan pertahanan keamanan siber.",
   journey:
-    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya berpengalaman mengelola server VPS Linux, mengonfigurasi reverse proxy Nginx dengan SSL/TLS, serta melakukan latihan laboratorium keamanan web di PortSwigger, TryHackMe, dan Hack The Box.",
+    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya terbiasa mengelola VPS Linux, reverse proxy Nginx dengan SSL/TLS, firewall UFW, serta latihan keamanan web di PortSwigger, TryHackMe, dan Hack The Box.",
   focus:
-    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native, serta antarmuka React dan Tailwind CSS yang terstruktur.",
+    "Fokus saya mencakup deployment server yang rapi, monitoring dan hardening sistem Linux, otomasi skrip Python/Rust, serta pengujian kerentanan aplikasi web.",
   philosophy:
-    "Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya—ia bertahan lewat arsitektur, keamanan, dan ketelitian.",
+    "Keamanan dan otomasi bukan tambahan di akhir—keduanya adalah fondasi utama dari sistem yang andal.",
 };
 
 const CERTIFICATIONS = [
@@ -412,10 +411,10 @@ function playPersonaSound() {
 }
 
 const HERO_TYPING_PHRASES = [
-  "INFRASTRUKTUR CLOUD.",
-  "SISTEM & JARINGAN.",
-  "KEAMANAN DIGITAL.",
-  "SOLUSI OTOMATISASI.",
+  "CYBERSECURITY.",
+  "DEVOPS & OTOMASI.",
+  "INFRASTRUKTUR LINUX.",
+  "KEAMANAN SISTEM.",
 ];
 
 function TypewriterText({ phrases, start = true }) {
@@ -3766,9 +3765,7 @@ export default function App() {
                 className="mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                Terbuka untuk diskusi mengenai cloud engineering, infrastruktur
-                jaringan, keamanan siber, maupun kolaborasi pengembangan
-                perangkat lunak. Silakan hubungi saya melalui tautan berikut.
+                Terbuka untuk diskusi mengenai cybersecurity, DevOps, otomasi server Linux, maupun kolaborasi proyek. Silakan hubungi saya melalui tautan berikut.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <a
