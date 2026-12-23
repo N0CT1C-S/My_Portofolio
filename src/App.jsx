@@ -52,7 +52,7 @@ const ABOUT = {
   focus:
     "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native, serta antarmuka React dan Tailwind CSS yang terstruktur.",
   philosophy:
-    "Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya—ia bertahan lewat arsitektur, keamanan, dan ketelitian."
+    "Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya—ia bertahan lewat arsitektur, keamanan, dan ketelitian.",
 };
 
 const CERTIFICATIONS = [
@@ -239,8 +239,9 @@ const PROJECTS = [
     description:
       "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Nginx dan Certbot SSL.",
     tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Nginx"],
-    liveUrl: "#projects",
-    githubUrl: "https://github.com/N0CT1C-S",
+    liveUrl:
+      "https://www.mediafire.com/file/cm92a9a0mk30wz8/Sigma-Music-v1.1-debug.apk/file",
+    githubUrl: "https://github.com/N0CT1C-S/bot.git",
     motif: "eclipse",
     featured: true,
   },
@@ -254,7 +255,6 @@ const PROJECTS = [
     description:
       "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
     tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S",
     motif: "eclipse",
     featured: false,
@@ -468,31 +468,37 @@ function TypewriterText({ phrases, start = true }) {
 
 const PROJECT_DETAILS = {
   "sigma-music": {
-    architecture: "Android (Kotlin) → HTTPS Nginx Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
+    architecture:
+      "Android (Kotlin) → HTTPS Nginx Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
     highlights: [
       "Streaming audio dari backend self-hosted dengan caching genre di memori.",
       "Diamankan SSL/TLS otomatis menggunakan Certbot dan firewall UFW.",
       "UI mobile minimalis dengan transisi halus mengikuti gestur.",
     ],
-    snippet: "proxy_pass http://127.0.0.1:8000;\nproxy_set_header Host $host;\nproxy_set_header X-Forwarded-Proto $scheme;",
+    snippet:
+      "proxy_pass http://127.0.0.1:8000;\nproxy_set_header Host $host;\nproxy_set_header X-Forwarded-Proto $scheme;",
   },
   "port-scanner": {
-    architecture: "CLI Python (socket) → TCP Connect Scan → Filter Port Terbuka",
+    architecture:
+      "CLI Python (socket) → TCP Connect Scan → Filter Port Terbuka",
     highlights: [
       "Enumerasi rentang port TCP ringan untuk diagnosa cepat di Linux.",
       "Menggunakan timeout adaptif agar proses scan tidak menggantung.",
       "Cocok untuk verifikasi awal sebelum pengujian lebih lanjut dengan Nmap.",
     ],
-    snippet: "with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n    s.settimeout(0.5)\n    result = s.connect_ex((target, port))",
+    snippet:
+      "with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:\n    s.settimeout(0.5)\n    result = s.connect_ex((target, port))",
   },
   "sqli-writeups": {
-    architecture: "PortSwigger Lab → Burp Suite Repeater → XML Encoding Bypass → Dokumentasi Markdown",
+    architecture:
+      "PortSwigger Lab → Burp Suite Repeater → XML Encoding Bypass → Dokumentasi Markdown",
     highlights: [
       "Bypass WAF/filter karakter SQL dengan XML hex/entity encoding.",
       "Enumerasi versi database MySQL dan MSSQL secara terstruktur.",
       "Langkah reproduksi lengkap per lab agar mudah dipelajari ulang.",
     ],
-    snippet: "<stockCheck>\n  <productId>1</productId>\n  <storeId>1 &#x55;&#x4e;&#x49;&#x4f;&#x4e; SELECT NULL</storeId>\n</stockCheck>",
+    snippet:
+      "<stockCheck>\n  <productId>1</productId>\n  <storeId>1 &#x55;&#x4e;&#x49;&#x4f;&#x4e; SELECT NULL</storeId>\n</stockCheck>",
   },
 };
 
@@ -533,7 +539,9 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
         onClick={onClose}
         className="absolute inset-0 transition-opacity"
         style={{
-          backgroundColor: isLight ? "rgba(20, 22, 26, 0.55)" : "rgba(4, 5, 8, 0.84)",
+          backgroundColor: isLight
+            ? "rgba(20, 22, 26, 0.55)"
+            : "rgba(4, 5, 8, 0.84)",
           backdropFilter: "blur(6px)",
         }}
       />
@@ -624,7 +632,10 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
           </p>
         </div>
 
-        <ul className="mt-5 space-y-2 text-sm leading-6" style={{ color: "var(--text-muted)" }}>
+        <ul
+          className="mt-5 space-y-2 text-sm leading-6"
+          style={{ color: "var(--text-muted)" }}
+        >
           {extra.highlights.map((item) => (
             <li key={item} className="flex items-start gap-2.5">
               <span
@@ -678,7 +689,19 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
           </button>
           <a
             href={project.githubUrl}
-            onClick={(e) => onPlaceholderClick(e, `${project.title} Kode Sumber`)}
+            target={
+              project.githubUrl?.startsWith("http") ? "_blank" : undefined
+            }
+            rel={
+              project.githubUrl?.startsWith("http")
+                ? "noopener noreferrer"
+                : undefined
+            }
+            onClick={(e) => {
+              if (!project.githubUrl?.startsWith("http")) {
+                onPlaceholderClick(e, `${project.title} Kode Sumber`);
+              }
+            }}
             className="inline-flex items-center gap-2 border px-5 py-3 text-[11px] font-medium uppercase tracking-editorial transition-colors"
             style={{
               backgroundColor: "var(--accent-gold)",
@@ -695,10 +718,20 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
   );
 }
 
-function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, onTriggerMatrix }) {
+function CommandTerminal({
+  open,
+  onClose,
+  persona,
+  onSetPersona,
+  onCopyEmail,
+  onTriggerMatrix,
+}) {
   const [input, setInput] = useState("");
   const [history, setHistory] = useState([
-    { type: "sys", text: "Terminal Portofolio Muhammad Sabilillah Ramadhan v1.0 — ketik 'help' untuk melihat daftar perintah." },
+    {
+      type: "sys",
+      text: "Terminal Portofolio Muhammad Sabilillah Ramadhan v1.0 — ketik 'help' untuk melihat daftar perintah.",
+    },
   ]);
   const inputRef = useRef(null);
   const endRef = useRef(null);
@@ -707,7 +740,10 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
     if (!open) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const t = setTimeout(() => inputRef.current && inputRef.current.focus(), 60);
+    const t = setTimeout(
+      () => inputRef.current && inputRef.current.focus(),
+      60,
+    );
     return () => {
       document.body.style.overflow = prevOverflow;
       clearTimeout(t);
@@ -768,20 +804,30 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
     } else if (lower === "certs" || lower === "ls certs") {
       out.push({
         type: "res",
-        text: CERTIFICATIONS.map((c) => `• ${c.title} (${c.shortPenerbit} · ${c.status})`).join("\n"),
+        text: CERTIFICATIONS.map(
+          (c) => `• ${c.title} (${c.shortPenerbit} · ${c.status})`,
+        ).join("\n"),
       });
     } else if (lower === "skills") {
       out.push({
         type: "res",
-        text: SKILLS.map((s) => `• ${s.name}: ${s.items.join(", ")}`).join("\n"),
+        text: SKILLS.map((s) => `• ${s.name}: ${s.items.join(", ")}`).join(
+          "\n",
+        ),
       });
     } else if (lower.startsWith("theme ")) {
       const target = lower.replace("theme ", "").trim();
       if (["moon", "mr", "fufufafa"].includes(target)) {
         onSetPersona(target);
-        out.push({ type: "res", text: `Tema diubah ke persona: ${target.toUpperCase()}` });
+        out.push({
+          type: "res",
+          text: `Tema diubah ke persona: ${target.toUpperCase()}`,
+        });
       } else {
-        out.push({ type: "err", text: "Mode tidak valid. Pilihan: moon, mr, fufufafa." });
+        out.push({
+          type: "err",
+          text: "Mode tidak valid. Pilihan: moon, mr, fufufafa.",
+        });
       }
     } else if (lower.startsWith("cd ")) {
       const sec = lower.replace("cd ", "").replace("#", "").trim();
@@ -808,7 +854,7 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
     } else if (lower === "cat secret.txt") {
       out.push({
         type: "sys",
-        text: "ACCESS GRANTED: \"Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya.\" — SABIL",
+        text: 'ACCESS GRANTED: "Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya." — SABIL',
       });
     } else if (lower === "matrix") {
       onClose();
@@ -839,7 +885,10 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
       <div
         onClick={onClose}
         className="absolute inset-0"
-        style={{ backgroundColor: "rgba(4, 5, 8, 0.78)", backdropFilter: "blur(6px)" }}
+        style={{
+          backgroundColor: "rgba(4, 5, 8, 0.78)",
+          backdropFilter: "blur(6px)",
+        }}
       />
       <div
         className="mk-modal-enter relative z-10 flex w-full max-w-2xl flex-col overflow-hidden border shadow-2xl"
@@ -856,7 +905,10 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
             borderColor: "var(--border-moon)",
           }}
         >
-          <span className="flex items-center gap-2" style={{ color: "var(--accent-gold)" }}>
+          <span
+            className="flex items-center gap-2"
+            style={{ color: "var(--accent-gold)" }}
+          >
             <Terminal className="h-3.5 w-3.5" />
             <span>sabil@dossier:~ ({persona})</span>
           </span>
@@ -876,7 +928,9 @@ function CommandTerminal({ open, onClose, persona, onSetPersona, onCopyEmail, on
             <div key={idx} className="mb-2 whitespace-pre-wrap">
               {item.type === "cmd" ? (
                 <span>
-                  <span style={{ color: "var(--accent-gold)" }}>sabil@portfolio:~$ </span>
+                  <span style={{ color: "var(--accent-gold)" }}>
+                    sabil@portfolio:~${" "}
+                  </span>
                   <span>{item.text}</span>
                 </span>
               ) : (
@@ -1075,7 +1129,7 @@ function useReveal() {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.01 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -1728,10 +1782,8 @@ function MoonKnightHeroArt({ isLight, className = "" }) {
         </linearGradient>
       </defs>
 
-      
       <circle cx="200" cy="196" r="148" fill="url(#mkGlow)" />
 
-      
       <path
         d="M84 334L118 228L152 146L200 94L248 146L282 228L316 334L266 312L200 342L134 312Z"
         fill="url(#mkHoodGrad)"
@@ -1740,7 +1792,6 @@ function MoonKnightHeroArt({ isLight, className = "" }) {
         strokeWidth="1.4"
       />
 
-      
       <path
         d="M148 148L200 108L252 148L244 238L200 264L156 238Z"
         fill={isLight ? "#1B1E24" : "#06070B"}
@@ -1749,24 +1800,20 @@ function MoonKnightHeroArt({ isLight, className = "" }) {
         strokeWidth="1.2"
       />
 
-      
       <path
         d="M166 154L200 130L234 154L228 226L200 248L172 226Z"
         fill={isLight ? "#F8F7F3" : "#D8DCE8"}
         fillOpacity={isLight ? "0.96" : "0.9"}
       />
 
-      
       <path
         d="M206 142A12 12 0 1 0 206 164A9 9 0 0 1 206 142Z"
         fill={isLight ? "#9E7C3E" : "#08090D"}
       />
 
-      
       <path d="M174 176L194 183L175 186Z" fill={eye} />
       <path d="M226 176L206 183L225 186Z" fill={eye} />
 
-      
       <path
         d="M169 198L200 204L231 198M172 214L200 220L228 214"
         stroke={isLight ? "#14161A" : "#08090D"}
@@ -1774,7 +1821,6 @@ function MoonKnightHeroArt({ isLight, className = "" }) {
         strokeWidth="1"
       />
 
-      
       <path
         d="M210 278A22 22 0 1 0 210 314A16.5 16.5 0 0 1 210 278Z"
         fill={accent}
@@ -2326,7 +2372,7 @@ export default function App() {
       if (scrollProgressRef.current) {
         const maxScroll = Math.max(
           1,
-          document.documentElement.scrollHeight - window.innerHeight
+          document.documentElement.scrollHeight - window.innerHeight,
         );
         const progress = Math.min(1, Math.max(0, y / maxScroll));
         scrollProgressRef.current.style.transform = `scaleX(${progress})`;
@@ -2424,9 +2470,7 @@ export default function App() {
 
   const handlePlaceholderClick = (e, label) => {
     e.preventDefault();
-    showToast(
-      `Tautan ${label} belum dikonfigurasi.`,
-    );
+    showToast(`Tautan ${label} belum dikonfigurasi.`);
   };
 
   return (
@@ -2657,7 +2701,10 @@ export default function App() {
           willChange: "transform",
         }}
       />
-      <MatrixRainOverlay active={matrixActive} onDone={() => setMatrixActive(false)} />
+      <MatrixRainOverlay
+        active={matrixActive}
+        onDone={() => setMatrixActive(false)}
+      />
       <StarfieldParticles isLight={isLight} persona={persona} />
       <EclipseTransitionVeil
         active={isTransitioning}
@@ -2792,7 +2839,7 @@ export default function App() {
               persona={persona}
               className="mk-ease h-8 w-8 sm:h-9 sm:w-9 transition-transform duration-500 group-hover:-rotate-12"
             />
-            </a>
+          </a>
 
           <ul className="hidden items-center gap-6 lg:flex">
             {NAV_LINKS.map((item) => {
@@ -2823,7 +2870,6 @@ export default function App() {
           </ul>
 
           <div className="flex items-center gap-3">
-
             <button
               type="button"
               onClick={toggleBgm}
@@ -2892,13 +2938,17 @@ export default function App() {
               aria-label={menuOpen ? "Tutup menu" : "Open menu"}
               className="flex h-10 w-10 items-center justify-center border transition-all duration-300 hover:border-[var(--accent-gold)] lg:hidden"
               style={{
-                borderColor: menuOpen ? "var(--accent-gold)" : "var(--border-moon)",
+                borderColor: menuOpen
+                  ? "var(--accent-gold)"
+                  : "var(--border-moon)",
                 color: menuOpen ? "var(--accent-gold)" : "var(--text-primary)",
               }}
             >
               <span
                 className="relative flex h-4 w-4 items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ transform: menuOpen ? "rotate(90deg)" : "rotate(0deg)" }}
+                style={{
+                  transform: menuOpen ? "rotate(90deg)" : "rotate(0deg)",
+                }}
               >
                 <Menu
                   className="absolute h-4 w-4 transition-all duration-200"
@@ -2998,7 +3048,6 @@ export default function App() {
             }}
           >
             <div className="max-w-2xl lg:col-span-7">
-
               <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-wideTitle sm:text-5xl md:text-6xl lg:text-[62px]">
                 <span className="hero-enter-2 block">
                   {SITE.heroHeadingLines[0]}
@@ -3186,7 +3235,7 @@ export default function App() {
                     &ldquo;{ABOUT.philosophy}&rdquo;
                   </p>
                 </blockquote>
-</div>
+              </div>
             </div>
           </div>
         </section>
@@ -3216,7 +3265,8 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Pilih kartu untuk melihat rincian dan pratinjau dokumen sertifikat.
+                Pilih kartu untuk melihat rincian dan pratinjau dokumen
+                sertifikat.
               </p>
             </div>
 
@@ -3331,7 +3381,9 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Teknologi yang saya gunakan dalam pengelolaan server Linux, infrastruktur cloud, jaringan komputer, dan laboratorium keamanan siber.
+                Teknologi yang saya gunakan dalam pengelolaan server Linux,
+                infrastruktur cloud, jaringan komputer, dan laboratorium
+                keamanan siber.
               </p>
             </div>
 
@@ -3436,7 +3488,8 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Kumpulan proyek rekayasa sistem, skrip otomatisasi, dan dokumentasi laboratorium keamanan siber yang telah diselesaikan.
+                Kumpulan proyek rekayasa sistem, skrip otomatisasi, dan
+                dokumentasi laboratorium keamanan siber yang telah diselesaikan.
               </p>
             </div>
 
@@ -3450,9 +3503,17 @@ export default function App() {
                     onClick={() => setProjectFilter(tab)}
                     className="border px-4 py-2 text-[10px] font-medium uppercase tracking-editorial transition-colors duration-300"
                     style={{
-                      borderColor: active ? "var(--accent-gold)" : "var(--border-moon)",
-                      backgroundColor: active ? "var(--accent-gold)" : "transparent",
-                      color: active ? (isLight ? "#FFFFFF" : "#08090D") : "var(--text-muted)",
+                      borderColor: active
+                        ? "var(--accent-gold)"
+                        : "var(--border-moon)",
+                      backgroundColor: active
+                        ? "var(--accent-gold)"
+                        : "transparent",
+                      color: active
+                        ? isLight
+                          ? "#FFFFFF"
+                          : "#08090D"
+                        : "var(--text-muted)",
                     }}
                   >
                     {tab}
@@ -3462,7 +3523,11 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-              {PROJECTS.filter((pr) => projectFilter === "ALL" || PROJECT_FILTER_MAP[pr.id] === projectFilter).map((project, idx) => {
+              {PROJECTS.filter(
+                (pr) =>
+                  projectFilter === "ALL" ||
+                  PROJECT_FILTER_MAP[pr.id] === projectFilter,
+              ).map((project, idx) => {
                 const isFullWidth = project.featured;
                 const colSpan = isFullWidth
                   ? "lg:col-span-12"
@@ -3476,12 +3541,24 @@ export default function App() {
                   >
                     <a
                       href={project.liveUrl}
+                      target={
+                        project.liveUrl?.startsWith("http")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        project.liveUrl?.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       onClick={(e) => {
                         e.stopPropagation();
-                        handlePlaceholderClick(
-                          e,
-                          `${project.title} Demo Langsung`,
-                        );
+                        if (!project.liveUrl?.startsWith("http")) {
+                          handlePlaceholderClick(
+                            e,
+                            `${project.title} Demo Langsung`,
+                          );
+                        }
                       }}
                       className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)]"
                     >
@@ -3490,12 +3567,24 @@ export default function App() {
                     </a>
                     <a
                       href={project.githubUrl}
+                      target={
+                        project.githubUrl?.startsWith("http")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        project.githubUrl?.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       onClick={(e) => {
                         e.stopPropagation();
-                        handlePlaceholderClick(
-                          e,
-                          `${project.title} Kode Sumber`,
-                        );
+                        if (!project.githubUrl?.startsWith("http")) {
+                          handlePlaceholderClick(
+                            e,
+                            `${project.title} Kode Sumber`,
+                          );
+                        }
                       }}
                       className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--text-primary)]"
                       style={{ color: "var(--text-muted)" }}
@@ -3548,7 +3637,10 @@ export default function App() {
                                   className="flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                   style={{ color: "var(--text-muted)" }}
                                 >
-                                  <ScrambleText text={project.code} style={{ color: "var(--accent-gold)" }} />
+                                  <ScrambleText
+                                    text={project.code}
+                                    style={{ color: "var(--accent-gold)" }}
+                                  />
                                   <span>{project.year}</span>
                                 </div>
                                 <p
@@ -3609,7 +3701,10 @@ export default function App() {
                                 className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                 style={{ color: "var(--text-muted)" }}
                               >
-                                <ScrambleText text={project.code} style={{ color: "var(--accent-gold)" }} />
+                                <ScrambleText
+                                  text={project.code}
+                                  style={{ color: "var(--accent-gold)" }}
+                                />
                                 <span>{project.year}</span>
                               </div>
                               <p
@@ -3674,7 +3769,9 @@ export default function App() {
                 className="mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                Terbuka untuk diskusi mengenai cloud engineering, infrastruktur jaringan, keamanan siber, maupun kolaborasi pengembangan perangkat lunak. Silakan hubungi saya melalui tautan berikut.
+                Terbuka untuk diskusi mengenai cloud engineering, infrastruktur
+                jaringan, keamanan siber, maupun kolaborasi pengembangan
+                perangkat lunak. Silakan hubungi saya melalui tautan berikut.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <a
@@ -3690,7 +3787,6 @@ export default function App() {
                   <span>Hubungi Saya</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
-
               </div>
             </div>
 
