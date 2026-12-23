@@ -25,11 +25,12 @@ const SITE = {
   fullName: "Muhammad Sabilillah Ramadhan",
   nickname: "Sabil",
   email: "mr3643801@gmail.com",
-  heroHeadingLines: ["MENGAMANKAN", "SISTEM & DEVOPS."],
-  roleSubtitle: "Cybersecurity | DevOps | Linux Infrastructure",
-  heroDescription: "Muhammad Sabilillah Ramadhan — fokus pada keamanan siber, otomasi DevOps, dan pengelolaan infrastruktur Linux dari Cirebon, Indonesia.",
+  heroHeadingLines: ["MEMBANGUN", "INFRASTRUKTUR CLOUD."],
+  roleSubtitle: "Cloud Engineering | Keamanan Siber | Jaringan",
+  heroDescription:
+    "Muhammad Sabilillah Ramadhan — ",
   copyrightName: "Muhammad Sabilillah Ramadhan",
-  footerTagline: "CYBERSECURITY, DEVOPS & LINUX INFRASTRUCTURE.",
+  footerTagline: "INFRASTRUKTUR, JARINGAN & KEAMANAN SIBER.",
 };
 
 const NAV_LINKS = [
@@ -42,16 +43,14 @@ const NAV_LINKS = [
 ];
 
 const ABOUT = {
-  eyebrow: "01",
+  eyebrow: "DOSSIER // 01",
   heading: "PROFIL & LATAR BELAKANG",
   intro:
-    "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem—mengamankan trafik VPS lewat Caddy reverse proxy dengan HTTPS otomatis, hingga tersisa struktur, ketahanan, dan kejelasan.",
+    "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem yang bekerja secara presisi—menghilangkan kompleksitas berlebih hingga  mengamankan trafik VPS lewat Nginx reverse proxy dan HTTPS (Certbot) hingga struktur, ketahanan, dan kejelasan.",
   journey:
-    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya berpengalaman mengelola server VPS Linux, serta melakukan latihan laboratorium keamanan web dan pemrograman di PortSwigger, SideMe, dan TryHackMe.",
+    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya berpengalaman mengelola server VPS Linux,, serta melakukan latihan laboratorium keamanan web dan pemrograman di PortSwigger, SideMe, dan TryHackMe.",
   focus:
-    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native dengan backend Rust, serta antarmuka React dan Tailwind CSS yang terstruktur.",
-  philosophy:
-    "Given enough eyeballs, all bugs are shallow — Hukum Linus (Eric S. Raymond / Linus Torvalds)",
+    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native dengan backend Rust, serta antarmuka React dan Tailwind CSS yang terstruktur"
 };
 
 const CERTIFICATIONS = [
@@ -59,10 +58,11 @@ const CERTIFICATIONS = [
     id: "aws-tech-essentials",
     image: "/images/AWS_Technical Esentials.jpg",
     thumb: "/images/AWS.png",
+    code: "CERT // 01",
     title: "AWS Technical Essentials (Instruktur Indonesia)",
     issuer: "AWS Training & Certification",
     shortPenerbit: "AWS",
-    status: "NEW · DEC 2026",
+    status: "DEC 2026",
     type: "Course Completion",
     credentialId: "AWS-TE-2026",
     crest: "cloud",
@@ -82,6 +82,7 @@ const CERTIFICATIONS = [
     id: "aws-cp-essentials",
     image: "/images/Sertif_AWS_Cloud_Practitionerr.png",
     thumb: "/images/AWS.png",
+    code: "CERT // 02",
     title: "AWS Cloud Practitioner Essentials",
     issuer: "AWS Training & Certification",
     shortPenerbit: "AWS",
@@ -103,6 +104,7 @@ const CERTIFICATIONS = [
     id: "ibm-cyber-fundamentals",
     image: "/images/IBM_Cybersecurty_Fundamentals.png",
     thumb: "/images/IBM.png",
+    code: "CERT // 03",
     title: "Cybersecurity Fundamentals",
     issuer: "IBM SkillsBuild",
     shortPenerbit: "IBM",
@@ -124,6 +126,7 @@ const CERTIFICATIONS = [
     id: "cisco-intro-cyber",
     image: "/images/Introduction_to_Cybersecurity_certificate.png",
     thumb: "/images/cisco.png",
+    code: "CERT // 04",
     title: "Introduction to Cybersecurity",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -145,6 +148,7 @@ const CERTIFICATIONS = [
     id: "cisco-networking-basics",
     image: "/images/Networking_Basics_certificate.png",
     thumb: "/images/cisco.png",
+    code: "CERT // 05",
     title: "Networking Basics",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -166,6 +170,7 @@ const CERTIFICATIONS = [
     id: "cisco-python-1",
     image: "/images/Python_Essentials_1_certificate_.png",
     thumb: "/images/cisco.png",
+    code: "CERT // 06",
     title: "Python Essentials 1",
     issuer: "Cisco Networking Academy",
     shortPenerbit: "CISCO",
@@ -192,16 +197,16 @@ const SKILLS = [
     name: "Cloud & VPS",
     discipline: "Infrastruktur",
     icon: "cloud",
-    items: ["AWS", "Ubuntu VPS", "Caddy", "Auto HTTPS"],
-    note: "Menjalankan layanan self-hosted di balik reverse proxy Caddy dengan TLS otomatis.",
+    items: ["AWS", "Ubuntu VPS", "Nginx", "Caddy", "Certbot SSL"],
+    note: "Menjalankan layanan self-hosted di balik reverse proxy Nginx dan Caddy dengan TLS otomatis.",
   },
   {
     index: "02",
-    name: "Keamanan Siber",
-    discipline: "Pertahanan & Lab",
+    name: "Keamanan Siber & Pemrograman",
+    discipline: "Pemrograman & Lab",
     icon: "shield",
-    items: ["PortSwigger", "TryHackMe", "HTB", "UFW"],
-    note: "Praktik lab SQLi, penguatan firewall, dan dasar-dasar pertahanan sistem.",
+    items: ["PortSwigger", "TryHackMe", "SideMe", "UFW"],
+    note: "Praktik lab PorSwingger, penguatan firewall, dasar-dasar pertahanan sistem, dan pemrograman",
   },
   {
     index: "03",
@@ -214,9 +219,9 @@ const SKILLS = [
   {
     index: "04",
     name: "Linux & Dev",
-    discipline: "Lingkungan Kerja",
+    discipline: "Lingkungan Belajar",
     icon: "terminal",
-    items: ["EndeavourOS", "Python", "React + Vite", "Kotlin"],
+    items: ["EndeavourOS", "Python", "React + Vite", "Kotlin", "Rust", "tailwind"],
     note: "Menggunakan Linux berbasis Arch sehari-hari untuk membangun otomatisasi, API, dan aplikasi.",
   },
 ];
@@ -225,12 +230,13 @@ const PROJECTS = [
   {
     id: "sigma-music",
     image: "/images/SIGMA_MUSIC.jpeg",
+    code: "MISSION // 01",
     year: "2026",
     category: "Mobile & Backend",
     title: "Σ-Music (Android Streaming)",
     description:
-      "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Caddy dan Auto HTTPS.",
-    tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Caddy"],
+      "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Nginx dan Certbot SSL.",
+    tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Nginx"],
     liveUrl:
       "https://www.mediafire.com/file/cm92a9a0mk30wz8/Sigma-Music-v1.1-debug.apk/file",
     githubUrl: "https://github.com/N0CT1C-S/bot.git",
@@ -240,12 +246,13 @@ const PROJECTS = [
   {
     id: "nextcloud-cloud",
     image: "/images/nextcloud_icon_130873.webp",
+    code: "MISSION // 02",
     year: "2026",
     category: "Cloud Self-Hosted",
     title: "Nextcloud Personal Cloud",
     description:
       "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
-    tech: ["Nextcloud", "Ubuntu Server", "Caddy", "SSL/TLS"],
+    tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
     githubUrl: "https://github.com/N0CT1C-S/Private-Cloud.git",
     motif: "eclipse",
     featured: false,
@@ -253,6 +260,7 @@ const PROJECTS = [
   {
     id: "Jellyfin",
     image: "/images/jeffyln.png",
+    code: "MISSION // 04",
     year: "2026",
     category: "Server Media Open-Source",
     title: "Jellyfin Media Server",
@@ -266,6 +274,7 @@ const PROJECTS = [
   {
     id: "whatsapp-bot",
     image: "/images/LOGO_PROEJCT_BOT_WA.png",
+    code: "MISSION // 05",
     year: "2026",
     category: "Bot Otomatisasi",
     title: "SIGMA WhatsApp Bot",
@@ -281,6 +290,7 @@ const PROJECTS = [
   {
     id: "auto-clicker",
     image: "/images/autoliccker.png",
+    code: "MISSION // 06",
     year: "2026",
     category: "Alat Otomatisasi",
     title: "Auto Clicker",
@@ -294,6 +304,7 @@ const PROJECTS = [
   {
     id: "port-scanner",
     image: "/images/Nmap.png",
+    code: "MISSION // 07",
     year: "2026",
     category: "Utilitas Keamanan",
     title: "TCP Port Scanner",
@@ -307,6 +318,7 @@ const PROJECTS = [
   {
     id: "qr-generator",
     image: "/images/proejct_QR.png",
+    code: "MISSION // 08",
     year: "2026",
     category: "Aplikasi Utilitas",
     title: "QR Code Generator",
@@ -320,6 +332,7 @@ const PROJECTS = [
   {
     id: "calculator-app",
     image: "/images/KALKULATOR.png",
+    code: "MISSION // 09",
     year: "2026",
     category: "Aplikasi Web / Utilitas",
     title: "Kalkulator",
@@ -334,11 +347,12 @@ const PROJECTS = [
   {
     id: "dokumentasi",
     image: "/images/nextcloud_icon_130873.webp",
+    code: "MISSION // 11",
     year: "2026",
     category: "Dokumentasi & Catatan",
     title: "Dokumentasi Code",
     description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
-    tech: ["Markdown", "Linux", "Caddy", "Self-Hosted"],
+    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
     githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
     motif: "eclipse",
     featured: false,
@@ -347,6 +361,7 @@ const PROJECTS = [
   {
     id: "sqli-writeups",
     image: "/images/http-https.png",
+    code: "MISSION // 10",
     year: "2026",
     category: "Riset Keamanan & Web",
     title: "PortSwigger SQLi Writeups",
@@ -395,10 +410,10 @@ function playPersonaSound() {
 }
 
 const HERO_TYPING_PHRASES = [
-  "CYBERSECURITY.",
-  "DEVOPS & OTOMASI.",
-  "INFRASTRUKTUR LINUX.",
-  "KEAMANAN SISTEM.",
+  "INFRASTRUKTUR CLOUD.",
+  "SISTEM & JARINGAN.",
+  "KEAMANAN DIGITAL.",
+  "SOLUSI OTOMATISASI.",
 ];
 
 function TypewriterText({ phrases, start = true }) {
@@ -447,7 +462,7 @@ function TypewriterText({ phrases, start = true }) {
 const PROJECT_DETAILS = {
   "sigma-music": {
     architecture:
-      "Android (Kotlin) → HTTPS Caddy Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
+      "Android (Kotlin) → HTTPS Nginx Reverse Proxy → Gunicorn + Flask API → Ubuntu 22.04 VPS",
     highlights: [
       "Streaming audio dari backend self-hosted dengan caching genre di memori.",
       "Diamankan SSL/TLS otomatis menggunakan Certbot dan firewall UFW.",
@@ -543,7 +558,7 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
               className="text-[10px] uppercase tracking-editorial"
               style={{ color: "var(--accent-gold)" }}
             >
-              {project.year}
+              {project.code} · {project.year}
             </p>
             <h3
               id="project-modal-title"
@@ -888,7 +903,7 @@ function CommandTerminal({
             style={{ color: "var(--accent-gold)" }}
           >
             <Terminal className="h-3.5 w-3.5" />
-            <span>sabil@portfolio:~ ({persona})</span>
+            <span>sabil@dossier:~ ({persona})</span>
           </span>
           <button
             type="button"
@@ -2038,7 +2053,7 @@ function CertificateModal({ cert, isLight, previewRef, onTutup, onVerify }) {
               className="text-[10px] uppercase tracking-editorial"
               style={{ color: "var(--accent-gold)" }}
             >
-              {cert.status}
+              {cert.code} · {cert.status}
             </p>
             <h3
               id="cert-modal-title"
@@ -3171,7 +3186,7 @@ export default function App() {
                       className="mt-3 flex items-center justify-between px-1 pb-1 text-[10px] uppercase tracking-editorial"
                       style={{ color: "var(--text-muted)" }}
                     >
-                      <span>01</span>
+                      <span>ARCHIVE // 01</span>
                       <span style={{ color: "var(--accent-gold)" }}>
                         {isLight
                           ? "MR. KNIGHT"
@@ -3207,7 +3222,7 @@ export default function App() {
                     className="text-[11px] uppercase tracking-editorial"
                     style={{ color: "var(--accent-gold)" }}
                   >
-                    Filosofi — Hukum Linus
+                    Filosofi Pribadi
                   </p>
                   <p className="mt-2 font-display text-lg leading-relaxed">
                     &ldquo;{ABOUT.philosophy}&rdquo;
@@ -3229,6 +3244,12 @@ export default function App() {
           >
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  PEMBELAJARAN TERVERIFIKASI // 02
+                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   SERTIFIKAT &amp; KREDENSIAL
                 </h2>
@@ -3339,6 +3360,12 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  SENJATA MALAM // 03
+                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   KEAHLIAN & TOOLS
                 </h2>
@@ -3440,6 +3467,12 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  BERKAS PILIHAN // 04
+                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   PROYEK SELESAI
                 </h2>
@@ -3599,6 +3632,10 @@ export default function App() {
                                   className="flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                   style={{ color: "var(--text-muted)" }}
                                 >
+                                  <ScrambleText
+                                    text={project.code}
+                                    style={{ color: "var(--accent-gold)" }}
+                                  />
                                   <span>{project.year}</span>
                                 </div>
                                 <p
@@ -3659,6 +3696,10 @@ export default function App() {
                                 className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                 style={{ color: "var(--text-muted)" }}
                               >
+                                <ScrambleText
+                                  text={project.code}
+                                  style={{ color: "var(--accent-gold)" }}
+                                />
                                 <span>{project.year}</span>
                               </div>
                               <p
@@ -3710,6 +3751,12 @@ export default function App() {
             className={`reveal relative z-10 mx-auto max-w-5xl px-6 md:px-10 ${contactVisible ? "is-visible" : ""}`}
           >
             <div className="text-center">
+              <p
+                className="text-[11px] uppercase tracking-editorial"
+                style={{ color: "var(--accent-gold)" }}
+              >
+                SALURAN TERBUKA // 05
+              </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-wideTitle sm:text-5xl md:text-6xl">
                 MARI BERKOLABORASI.
               </h2>
@@ -3717,7 +3764,9 @@ export default function App() {
                 className="mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                Terbuka untuk diskusi mengenai cybersecurity, DevOps, otomasi server Linux, maupun kolaborasi proyek. Silakan hubungi saya melalui tautan berikut.
+                Terbuka untuk diskusi mengenai cloud engineering, infrastruktur
+                jaringan, keamanan siber, maupun kolaborasi pengembangan
+                perangkat lunak. Silakan hubungi saya melalui tautan berikut.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <a
