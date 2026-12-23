@@ -229,7 +229,6 @@ const PROJECTS = [
   {
     id: "sigma-music",
     image: "/images/SIGMA_MUSIC.jpeg",
-    code: "MISSION // 01",
     year: "2026",
     category: "Mobile & Backend",
     title: "Σ-Music (Android Streaming)",
@@ -245,7 +244,6 @@ const PROJECTS = [
   {
     id: "nextcloud-cloud",
     image: "/images/nextcloud_icon_130873.webp",
-    code: "MISSION // 02",
     year: "2026",
     category: "Cloud Self-Hosted",
     title: "Nextcloud Personal Cloud",
@@ -259,7 +257,6 @@ const PROJECTS = [
   {
     id: "Jellyfin",
     image: "/images/jeffyln.png",
-    code: "MISSION // 04",
     year: "2026",
     category: "Server Media Open-Source",
     title: "Jellyfin Media Server",
@@ -273,7 +270,6 @@ const PROJECTS = [
   {
     id: "whatsapp-bot",
     image: "/images/LOGO_PROEJCT_BOT_WA.png",
-    code: "MISSION // 05",
     year: "2026",
     category: "Bot Otomatisasi",
     title: "SIGMA WhatsApp Bot",
@@ -289,7 +285,6 @@ const PROJECTS = [
   {
     id: "auto-clicker",
     image: "/images/autoliccker.png",
-    code: "MISSION // 06",
     year: "2026",
     category: "Alat Otomatisasi",
     title: "Auto Clicker",
@@ -303,7 +298,6 @@ const PROJECTS = [
   {
     id: "port-scanner",
     image: "/images/Nmap.png",
-    code: "MISSION // 07",
     year: "2026",
     category: "Utilitas Keamanan",
     title: "TCP Port Scanner",
@@ -317,7 +311,6 @@ const PROJECTS = [
   {
     id: "qr-generator",
     image: "/images/proejct_QR.png",
-    code: "MISSION // 08",
     year: "2026",
     category: "Aplikasi Utilitas",
     title: "QR Code Generator",
@@ -331,7 +324,6 @@ const PROJECTS = [
   {
     id: "calculator-app",
     image: "/images/KALKULATOR.png",
-    code: "MISSION // 09",
     year: "2026",
     category: "Aplikasi Web / Utilitas",
     title: "Kalkulator",
@@ -344,23 +336,8 @@ const PROJECTS = [
     featured: false,
   },
   {
-    id: "dokumentasi",
-    image: "/images/nextcloud_icon_130873.webp",
-    code: "MISSION // 11",
-    year: "2026",
-    category: "Dokumentasi & Catatan",
-    title: "Dokumentasi Code",
-    description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
-    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
-    githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
-    motif: "eclipse",
-    featured: false,
-  },
-
-  {
     id: "sqli-writeups",
     image: "/images/http-https.png",
-    code: "MISSION // 10",
     year: "2026",
     category: "Riset Keamanan & Web",
     title: "PortSwigger SQLi Writeups",
@@ -370,6 +347,19 @@ const PROJECTS = [
     githubUrl: "https://github.com/N0CT1C-S/http-to-https-Nextcloud.git",
     motif: "crescent",
     featured: true,
+  },
+
+  {
+    id: "dokumentasi",
+    image: "/images/nextcloud_icon_130873.webp",
+    year: "2026",
+    category: "Dokumentasi & Catatan",
+    title: "Dokumentasi Code",
+    description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
+    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
+    githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
+    motif: "eclipse",
+    featured: false,
   },
 ];
 // communing soon
@@ -557,7 +547,7 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
               className="text-[10px] uppercase tracking-editorial"
               style={{ color: "var(--accent-gold)" }}
             >
-              {project.code} · {project.year}
+              {project.year}
             </p>
             <h3
               id="project-modal-title"
@@ -3455,8 +3445,8 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Kumpulan proyek rekayasa sistem, skrip otomatisasi, dan
-                dokumentasi laboratorium keamanan siber yang telah diselesaikan.
+                Kumpulan proyek aplikasi & website, skrip otomatisasi, dan
+                dokumentasi lab yang sudah di selesaikan.
               </p>
             </div>
 
@@ -3606,10 +3596,7 @@ export default function App() {
                                   className="flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                   style={{ color: "var(--text-muted)" }}
                                 >
-                                  <ScrambleText
-                                    text={project.code}
-                                    style={{ color: "var(--accent-gold)" }}
-                                  />
+                                  
                                   <span>{project.year}</span>
                                 </div>
                                 <p
@@ -3670,10 +3657,7 @@ export default function App() {
                                 className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                 style={{ color: "var(--text-muted)" }}
                               >
-                                <ScrambleText
-                                  text={project.code}
-                                  style={{ color: "var(--accent-gold)" }}
-                                />
+                                
                                 <span>{project.year}</span>
                               </div>
                               <p
