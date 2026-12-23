@@ -336,6 +336,19 @@ const PROJECTS = [
     featured: false,
   },
   {
+    id: "dokumentasi",
+    image: "/images/nextcloud_icon_130873.webp",
+    year: "2026",
+    category: "Dokumentasi & Catatan",
+    title: "Dokumentasi Code",
+    description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
+    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
+    githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
+    motif: "eclipse",
+    featured: false,
+  },
+
+  {
     id: "sqli-writeups",
     image: "/images/http-https.png",
     year: "2026",
@@ -347,19 +360,6 @@ const PROJECTS = [
     githubUrl: "https://github.com/N0CT1C-S/http-to-https-Nextcloud.git",
     motif: "crescent",
     featured: true,
-  },
-
-  {
-    id: "dokumentasi",
-    image: "/images/nextcloud_icon_130873.webp",
-    year: "2026",
-    category: "Dokumentasi & Catatan",
-    title: "Dokumentasi Code",
-    description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
-    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
-    githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
-    motif: "eclipse",
-    featured: false,
   },
 ];
 // communing soon
