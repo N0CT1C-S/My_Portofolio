@@ -231,7 +231,6 @@ const PROJECTS = [
   {
     id: "sigma-music",
     image: "/images/SIGMA_MUSIC.jpeg",
-    code: "",
     year: "2026",
     category: "Mobile & Backend",
     title: "Σ-Music (Android Streaming)",
@@ -247,7 +246,6 @@ const PROJECTS = [
   {
     id: "nextcloud-cloud",
     image: "/images/nextcloud_icon_130873.webp",
-    code: "",
     year: "2026",
     category: "Cloud Self-Hosted",
     title: "Nextcloud Personal Cloud",
@@ -261,7 +259,6 @@ const PROJECTS = [
   {
     id: "Jellyfin",
     image: "/images/jeffyln.png",
-    code: "",
     year: "2026",
     category: "Server Media Open-Source",
     title: "Jellyfin Media Server",
@@ -275,7 +272,6 @@ const PROJECTS = [
   {
     id: "whatsapp-bot",
     image: "/images/LOGO_PROEJCT_BOT_WA.png",
-    code: "",
     year: "2026",
     category: "Bot Otomatisasi",
     title: "SIGMA WhatsApp Bot",
@@ -291,7 +287,6 @@ const PROJECTS = [
   {
     id: "auto-clicker",
     image: "/images/autoliccker.png",
-    code: "",
     year: "2026",
     category: "Alat Otomatisasi",
     title: "Auto Clicker",
@@ -305,7 +300,6 @@ const PROJECTS = [
   {
     id: "port-scanner",
     image: "/images/Nmap.png",
-    code: "",
     year: "2026",
     category: "Utilitas Keamanan",
     title: "TCP Port Scanner",
@@ -319,7 +313,6 @@ const PROJECTS = [
   {
     id: "qr-generator",
     image: "/images/proejct_QR.png",
-    code: "",
     year: "2026",
     category: "Aplikasi Utilitas",
     title: "QR Code Generator",
@@ -333,7 +326,6 @@ const PROJECTS = [
   {
     id: "calculator-app",
     image: "/images/KALKULATOR.png",
-    code: "",
     year: "2026",
     category: "Aplikasi Web / Utilitas",
     title: "Kalkulator",
@@ -348,7 +340,6 @@ const PROJECTS = [
   {
     id: "dokumentasi",
     image: "/images/nextcloud_icon_130873.webp",
-    code: "",
     year: "2026",
     category: "Dokumentasi & Catatan",
     title: "Dokumentasi Code",
@@ -362,7 +353,6 @@ const PROJECTS = [
   {
     id: "sqli-writeups",
     image: "/images/http-https.png",
-    code: "",
     year: "2026",
     category: "Riset Keamanan & Web",
     title: "PortSwigger SQLi Writeups",
