@@ -255,22 +255,8 @@ const PROJECTS = [
     description:
       "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
     tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
-    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
+    githubUrl: "https://github.com/N0CT1C-S/Private-Cloud.git",
     motif: "eclipse",
-    featured: false,
-  },
-  {
-    id: "plex-server",
-    image: "/images/plex.webp",
-    code: "MISSION // 03",
-    year: "2026",
-    category: "Server Media Rumahan",
-    title: "Plex Media Server",
-    description:
-      "Server streaming media self-hosted di Ubuntu Server untuk mengatur dan memutar koleksi video lokal ke berbagai perangkat.",
-    tech: ["Plex", "Ubuntu Server", "LAN Streaming", "Linux"],
-    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
-    motif: "labyrinth",
     featured: false,
   },
   {
@@ -977,7 +963,6 @@ const PROJECT_FILTER_TABS = ["ALL", "CLOUD", "SECURITY", "TOOLS"];
 const PROJECT_FILTER_MAP = {
   "sigma-music": "CLOUD",
   "nextcloud-cloud": "CLOUD",
-  "plex-server": "CLOUD",
   "jellyfin-server": "CLOUD",
   "port-scanner": "SECURITY",
   "sqli-writeups": "SECURITY",
@@ -3534,32 +3519,32 @@ export default function App() {
                     style={{ borderColor: "var(--border-moon)" }}
                   >
                     {project.liveUrl && (
-                    <a
-                      href={project.liveUrl}
-                      target={
-                        project.liveUrl?.startsWith("http")
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel={
-                        project.liveUrl?.startsWith("http")
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (!project.liveUrl?.startsWith("http")) {
-                          handlePlaceholderClick(
-                            e,
-                            `${project.title} Demo Langsung`,
-                          );
+                      <a
+                        href={project.liveUrl}
+                        target={
+                          project.liveUrl?.startsWith("http")
+                            ? "_blank"
+                            : undefined
                         }
-                      }}
-                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)]"
-                    >
-                      <span>Demo Langsung</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                        rel={
+                          project.liveUrl?.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (!project.liveUrl?.startsWith("http")) {
+                            handlePlaceholderClick(
+                              e,
+                              `${project.title} Demo Langsung`,
+                            );
+                          }
+                        }}
+                        className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)]"
+                      >
+                        <span>Demo Langsung</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
                     )}
                     <a
                       href={project.githubUrl}
