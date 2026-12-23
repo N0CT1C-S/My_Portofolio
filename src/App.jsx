@@ -42,7 +42,7 @@ const NAV_LINKS = [
 ];
 
 const ABOUT = {
-  eyebrow: "DOSSIER // 01",
+  eyebrow: "01",
   heading: "PROFIL & LATAR BELAKANG",
   intro:
     "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem—mengamankan trafik VPS lewat Caddy reverse proxy dengan HTTPS otomatis, hingga tersisa struktur, ketahanan, dan kejelasan.",
@@ -904,7 +904,7 @@ function CommandTerminal({
             style={{ color: "var(--accent-gold)" }}
           >
             <Terminal className="h-3.5 w-3.5" />
-            <span>sabil@dossier:~ ({persona})</span>
+            <span>sabil@portfolio:~ ({persona})</span>
           </span>
           <button
             type="button"
@@ -3187,7 +3187,7 @@ export default function App() {
                       className="mt-3 flex items-center justify-between px-1 pb-1 text-[10px] uppercase tracking-editorial"
                       style={{ color: "var(--text-muted)" }}
                     >
-                      <span>ARCHIVE // 01</span>
+                      <span>01</span>
                       <span style={{ color: "var(--accent-gold)" }}>
                         {isLight
                           ? "MR. KNIGHT"
