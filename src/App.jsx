@@ -346,20 +346,6 @@ const PROJECTS = [
     featured: false,
   },
   {
-    id: "sqli-writeups",
-    image: "/images/http-https.png",
-    code: "MISSION // 10",
-    year: "2026",
-    category: "Riset Keamanan & Web",
-    title: "PortSwigger SQLi Writeups",
-    description:
-      "Dokumentasi Markdown terstruktur yang membahas bypass filter SQL Injection lewat XML encoding dan enumerasi database MySQL maupun MSSQL.",
-    tech: ["Web Security", "SQLi", "Markdown", "React"],
-    githubUrl: "https://github.com/N0CT1C-S",
-    motif: "crescent",
-    featured: true,
-  },
-  {
     id: "dokumentasi",
     image: "/images/nextcloud_icon_130873.webp",
     code: "MISSION // 11",
@@ -372,6 +358,20 @@ const PROJECTS = [
     githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
     motif: "eclipse",
     featured: false,
+  },
+  {
+    id: "sqli-writeups",
+    image: "/images/http-https.png",
+    code: "MISSION // 10",
+    year: "2026",
+    category: "Riset Keamanan & Web",
+    title: "PortSwigger SQLi Writeups",
+    description:
+      "Dokumentasi Markdown terstruktur yang membahas bypass filter SQL Injection lewat XML encoding dan enumerasi database MySQL maupun MSSQL.",
+    tech: ["Web Security", "SQLi", "Markdown", "React"],
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "crescent",
+    featured: true,
   },
 ];
 
