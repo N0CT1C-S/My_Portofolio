@@ -24,7 +24,7 @@ const SITE = {
   brandName: "MUHAMMAD SABILILLAH",
   fullName: "Muhammad Sabilillah Ramadhan",
   nickname: "Sabil",
-  email: "hello@portofoliosigma.duckdns.org",
+  email: "mr3643801@gmail.com",
   heroHeadingLines: ["MEMBANGUN", "INFRASTRUKTUR CLOUD."],
   roleSubtitle: "Cloud Engineering | Keamanan Siber | Jaringan",
   heroDescription:
@@ -260,7 +260,7 @@ const PROJECTS = [
     featured: false,
   },
   {
-    id: "Website-Bot",
+    id: "Jellyfin",
     image: "/images/jeffyln.png",
     code: "MISSION // 04",
     year: "2026",
@@ -269,7 +269,7 @@ const PROJECTS = [
     description:
       "Server media alternatif open-source di Ubuntu Server untuk streaming lokal bebas iklan, pengelolaan metadata, dan pemutaran lintas perangkat.",
     tech: ["Jellyfin", "Ubuntu Server", "Self-Hosted", "Linux"],
-    githubUrl: "https://github.com/N0CT1C-S",
+    githubUrl: "https://github.com/N0CT1C-S/Proejct_J.git",
     motif: "crescent",
     featured: false,
   },
@@ -283,8 +283,9 @@ const PROJECTS = [
     description:
       "Bot WhatsApp Python berbasis neonize dan Gemini API dengan fitur tanya jawab !tanya serta pembuat stiker WebP 512×512.",
     tech: ["Python", "neonize", "Gemini API", "WebP"],
-    liveUrl: "#projects",
-    githubUrl: "https://github.com/N0CT1C-S",
+    liveUrl:
+      "https://api.whatsapp.com/send/?phone=6281234567890&text&type=phone_number&app_absent=0",
+    githubUrl: "https://github.com/N0CT1C-S/bot.git",
     motif: "labyrinth",
     featured: false,
   },
@@ -298,7 +299,7 @@ const PROJECTS = [
     description:
       "Utilitas otomatisasi ringan untuk melakukan klik mouse berulang secara otomatis dengan pengaturan interval dan tombol pintas (hotkey).",
     tech: ["Python", "Automation", "Desktop Tool", "Linux"],
-    githubUrl: "https://github.com/N0CT1C-S",
+    githubUrl: "https://github.com/N0CT1C-S/autocklicker.git",
     motif: "obelisk",
     featured: false,
   },
@@ -312,7 +313,7 @@ const PROJECTS = [
     description:
       "Alat pemindai port TCP berbasis Python yang ringan di Linux untuk diagnosa jaringan dan enumerasi port.",
     tech: ["Python", "TCP/IP", "Linux", "Cybersecurity"],
-    githubUrl: "https://github.com/N0CT1C-S/port-scanner",
+    githubUrl: "https://github.com/N0CT1C-S/port_scam.py.git",
     motif: "obelisk",
     featured: false,
   },
@@ -325,8 +326,8 @@ const PROJECTS = [
     title: "QR Code Generator",
     description:
       "Alat sederhana untuk mengubah teks, tautan URL, atau kontak menjadi kode QR yang rapi dan siap diunduh.",
-    tech: ["QR Code", "Utility", "Web / Python"],
-    githubUrl: "https://github.com/N0CT1C-S",
+    tech: ["QR Code", "Utility", "Web / JS"],
+    githubUrl: "https://github.com/N0CT1C-S/QR.git",
     motif: "crescent",
     featured: false,
   },
@@ -340,8 +341,8 @@ const PROJECTS = [
     description:
       "Aplikasi kalkulator responsif dan bersih untuk perhitungan aritmatika harian dengan antarmuka minimalis.",
     tech: ["JavaScript", "HTML/CSS", "UI"],
-    liveUrl: "#projects",
-    githubUrl: "https://github.com/N0CT1C-S",
+    liveUrl: "https://n0ct1c-s.github.io/Kalkulator-mobile/",
+    githubUrl: "https://github.com/N0CT1C-S/Kalkulator-mobile.git",
     motif: "eclipse",
     featured: false,
   },
@@ -351,14 +352,14 @@ const PROJECTS = [
     code: "MISSION // 11",
     year: "2026",
     category: "Dokumentasi & Catatan",
-    title: "Dokumentasi Cloud & Server",
-    description:
-      "Kumpulan dokumentasi teknis setup server Linux, konfigurasi jaringan, Nginx reverse proxy, dan layanan self-hosted.",
+    title: "Dokumentasi Code",
+    description: "Kumpulan dokumentasi tentang berbagai bahasa pemrogramaan.",
     tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
-    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
+    githubUrl: "https://github.com/N0CT1C-S/Project-Dokumentasi-1.git",
     motif: "eclipse",
     featured: false,
   },
+
   {
     id: "sqli-writeups",
     image: "/images/http-https.png",
@@ -368,18 +369,18 @@ const PROJECTS = [
     title: "PortSwigger SQLi Writeups",
     description:
       "Dokumentasi Markdown terstruktur yang membahas bypass filter SQL Injection lewat XML encoding dan enumerasi database MySQL maupun MSSQL.",
-    tech: ["Web Security", "SQLi", "Markdown", "React"],
-    githubUrl: "https://github.com/N0CT1C-S",
+    tech: ["Web Security", "CLI", "Terminal", "SHELL"],
+    githubUrl: "https://github.com/N0CT1C-S/http-to-https-Nextcloud.git",
     motif: "crescent",
     featured: true,
   },
 ];
-
+// communing soon
 const SOCIALS = [
   {
     label: "Email",
-    handle: "hello@portofoliosigma.duckdns.org",
-    href: "mailto:hello@portofoliosigma.duckdns.org",
+    handle: "mr3643801@gmail.com",
+    href: "mailto:mr3643801@gmail.com",
     type: "email",
   },
   {
@@ -390,13 +391,13 @@ const SOCIALS = [
   },
   {
     label: "LinkedIn",
-    handle: "linkedin.com/in/your-username",
-    href: "#contact",
+    handle: "linkedin.com/in/muhammad-sabilillah-ramadhan-1a1542407",
+    href: "https://www.linkedin.com/in/muhammad-sabilillah-ramadhan-1a1542407/",
     type: "linkedin",
   },
   {
     label: "Instagram",
-    handle: "@your.username",
+    handle: "sab|l",
     href: "#contact",
     type: "instagram",
   },
@@ -975,7 +976,7 @@ function CommandTerminal({
 
 const PROJECT_FILTER_TABS = ["ALL", "CLOUD", "SECURITY", "TOOLS"];
 const PROJECT_FILTER_MAP = {
-  "dokumentasi": "CLOUD",
+  dokumentasi: "CLOUD",
   "sigma-music": "CLOUD",
   "nextcloud-cloud": "CLOUD",
   "jellyfin-server": "CLOUD",
@@ -3772,7 +3773,7 @@ export default function App() {
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <a
                   href={`mailto:${SITE.email}`}
-                  onClick={(e) => handlePlaceholderClick(e, "Email Contact")}
+                  
                   className="group inline-flex items-center gap-3 border px-8 py-4 text-[11px] font-medium uppercase tracking-editorial transition-colors duration-300"
                   style={{
                     backgroundColor: "var(--accent-gold)",
@@ -3796,7 +3797,9 @@ export default function App() {
                 <a
                   key={social.label}
                   href={social.href}
-                  onClick={(e) => handlePlaceholderClick(e, social.label)}
+                  target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={(e) => { if (!social.href.startsWith("http") && !social.href.startsWith("mailto:")) handlePlaceholderClick(e, social.label); }}
                   className="group flex flex-col gap-2 py-5 transition-colors hover:bg-[var(--bg-surface)] sm:flex-row sm:items-center sm:justify-between sm:px-4"
                   style={{ borderColor: "var(--border-moon)" }}
                 >
@@ -3859,7 +3862,9 @@ export default function App() {
               <a
                 key={social.label}
                 href={social.href}
-                onClick={(e) => handlePlaceholderClick(e, social.label)}
+                target={social.href.startsWith("http") ? "_blank" : undefined}
+                  rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={(e) => { if (!social.href.startsWith("http") && !social.href.startsWith("mailto:")) handlePlaceholderClick(e, social.label); }}
                 aria-label={social.label}
                 className="transition-colors hover:text-[var(--accent-gold)]"
               >
