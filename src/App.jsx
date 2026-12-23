@@ -231,7 +231,7 @@ const PROJECTS = [
   {
     id: "sigma-music",
     image: "/images/SIGMA_MUSIC.jpeg",
-    code: "MISSION // 01",
+    code: "",
     year: "2026",
     category: "Mobile & Backend",
     title: "Σ-Music (Android Streaming)",
@@ -247,7 +247,7 @@ const PROJECTS = [
   {
     id: "nextcloud-cloud",
     image: "/images/nextcloud_icon_130873.webp",
-    code: "MISSION // 02",
+    code: "",
     year: "2026",
     category: "Cloud Self-Hosted",
     title: "Nextcloud Personal Cloud",
@@ -261,7 +261,7 @@ const PROJECTS = [
   {
     id: "Jellyfin",
     image: "/images/jeffyln.png",
-    code: "MISSION // 04",
+    code: "",
     year: "2026",
     category: "Server Media Open-Source",
     title: "Jellyfin Media Server",
@@ -275,7 +275,7 @@ const PROJECTS = [
   {
     id: "whatsapp-bot",
     image: "/images/LOGO_PROEJCT_BOT_WA.png",
-    code: "MISSION // 05",
+    code: "",
     year: "2026",
     category: "Bot Otomatisasi",
     title: "SIGMA WhatsApp Bot",
@@ -291,7 +291,7 @@ const PROJECTS = [
   {
     id: "auto-clicker",
     image: "/images/autoliccker.png",
-    code: "MISSION // 06",
+    code: "",
     year: "2026",
     category: "Alat Otomatisasi",
     title: "Auto Clicker",
@@ -305,7 +305,7 @@ const PROJECTS = [
   {
     id: "port-scanner",
     image: "/images/Nmap.png",
-    code: "MISSION // 07",
+    code: "",
     year: "2026",
     category: "Utilitas Keamanan",
     title: "TCP Port Scanner",
@@ -319,7 +319,7 @@ const PROJECTS = [
   {
     id: "qr-generator",
     image: "/images/proejct_QR.png",
-    code: "MISSION // 08",
+    code: "",
     year: "2026",
     category: "Aplikasi Utilitas",
     title: "QR Code Generator",
@@ -333,7 +333,7 @@ const PROJECTS = [
   {
     id: "calculator-app",
     image: "/images/KALKULATOR.png",
-    code: "MISSION // 09",
+    code: "",
     year: "2026",
     category: "Aplikasi Web / Utilitas",
     title: "Kalkulator",
@@ -348,7 +348,7 @@ const PROJECTS = [
   {
     id: "dokumentasi",
     image: "/images/nextcloud_icon_130873.webp",
-    code: "MISSION // 11",
+    code: "",
     year: "2026",
     category: "Dokumentasi & Catatan",
     title: "Dokumentasi Code",
@@ -362,7 +362,7 @@ const PROJECTS = [
   {
     id: "sqli-writeups",
     image: "/images/http-https.png",
-    code: "MISSION // 10",
+    code: "",
     year: "2026",
     category: "Riset Keamanan & Web",
     title: "PortSwigger SQLi Writeups",
@@ -559,7 +559,7 @@ function ProjectModal({ project, isLight, onClose, onPlaceholderClick }) {
               className="text-[10px] uppercase tracking-editorial"
               style={{ color: "var(--accent-gold)" }}
             >
-              {project.code} · {project.year}
+              {project.year}
             </p>
             <h3
               id="project-modal-title"
@@ -3615,10 +3615,6 @@ export default function App() {
                                   className="flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                   style={{ color: "var(--text-muted)" }}
                                 >
-                                  <ScrambleText
-                                    text={project.code}
-                                    style={{ color: "var(--accent-gold)" }}
-                                  />
                                   <span>{project.year}</span>
                                 </div>
                                 <p
@@ -3679,10 +3675,6 @@ export default function App() {
                                 className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-editorial"
                                 style={{ color: "var(--text-muted)" }}
                               >
-                                <ScrambleText
-                                  text={project.code}
-                                  style={{ color: "var(--accent-gold)" }}
-                                />
                                 <span>{project.year}</span>
                               </div>
                               <p
@@ -3734,12 +3726,6 @@ export default function App() {
             className={`reveal relative z-10 mx-auto max-w-5xl px-6 md:px-10 ${contactVisible ? "is-visible" : ""}`}
           >
             <div className="text-center">
-              <p
-                className="text-[11px] uppercase tracking-editorial"
-                style={{ color: "var(--accent-gold)" }}
-              >
-                SALURAN TERBUKA // 05
-              </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-wideTitle sm:text-5xl md:text-6xl">
                 MARI BERKOLABORASI.
               </h2>
