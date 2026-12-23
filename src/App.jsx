@@ -43,7 +43,6 @@ const NAV_LINKS = [
 ];
 
 const ABOUT = {
-  eyebrow: "DOSSIER // 01",
   heading: "PROFIL & LATAR BELAKANG",
   intro:
     "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem yang bekerja secara presisi—menghilangkan kompleksitas berlebih hingga  mengamankan trafik VPS lewat Nginx reverse proxy dan HTTPS (Certbot) hingga struktur, ketahanan, dan kejelasan.",
@@ -3134,12 +3133,6 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  {ABOUT.eyebrow}
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   {ABOUT.heading}
                 </h2>
@@ -3186,7 +3179,6 @@ export default function App() {
                       className="mt-3 flex items-center justify-between px-1 pb-1 text-[10px] uppercase tracking-editorial"
                       style={{ color: "var(--text-muted)" }}
                     >
-                      <span>ARCHIVE // 01</span>
                       <span style={{ color: "var(--accent-gold)" }}>
                         {isLight
                           ? "MR. KNIGHT"
@@ -3244,12 +3236,6 @@ export default function App() {
           >
             <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  PEMBELAJARAN TERVERIFIKASI // 02
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   SERTIFIKAT &amp; KREDENSIAL
                 </h2>
@@ -3360,12 +3346,6 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  SENJATA MALAM // 03
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   KEAHLIAN & TOOLS
                 </h2>
@@ -3467,12 +3447,6 @@ export default function App() {
           >
             <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
-                <p
-                  className="text-[11px] uppercase tracking-editorial"
-                  style={{ color: "var(--accent-gold)" }}
-                >
-                  BERKAS PILIHAN // 04
-                </p>
                 <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
                   PROYEK SELESAI
                 </h2>
@@ -3751,12 +3725,6 @@ export default function App() {
             className={`reveal relative z-10 mx-auto max-w-5xl px-6 md:px-10 ${contactVisible ? "is-visible" : ""}`}
           >
             <div className="text-center">
-              <p
-                className="text-[11px] uppercase tracking-editorial"
-                style={{ color: "var(--accent-gold)" }}
-              >
-                SALURAN TERBUKA // 05
-              </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-wideTitle sm:text-5xl md:text-6xl">
                 MARI BERKOLABORASI.
               </h2>
