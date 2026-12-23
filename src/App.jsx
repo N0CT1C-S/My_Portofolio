@@ -30,7 +30,7 @@ const SITE = {
   heroDescription:
     "Muhammad Sabilillah Ramadhan — ",
   copyrightName: "Muhammad Sabilillah Ramadhan",
-  footerTagline: "INFRASTRUKTUR, JARINGAN & KEAMANAN SIBER.",
+  footerTagline: "INFRASTRUKTUR, Pemrograman & KEAMANAN SIBER.",
 };
 
 const NAV_LINKS = [
@@ -3345,8 +3345,7 @@ export default function App() {
                 style={{ color: "var(--text-muted)" }}
               >
                 Teknologi yang saya gunakan dalam pengelolaan server Linux,
-                infrastruktur cloud, jaringan komputer, dan laboratorium
-                keamanan siber.
+                infrastruktur cloud, jaringan komputer, pemrogramaan. & lab PortSwigger
               </p>
             </div>
 
@@ -3710,15 +3709,13 @@ export default function App() {
           >
             <div className="text-center">
               <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-wideTitle sm:text-5xl md:text-6xl">
-                MARI BERKOLABORASI.
+                HUBUNGI SAYA.
               </h2>
               <p
                 className="mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                Terbuka untuk diskusi mengenai cloud engineering, infrastruktur
-                jaringan, keamanan siber, maupun kolaborasi pengembangan
-                perangkat lunak. Silakan hubungi saya melalui tautan berikut.
+                Punya proyek, pertanyaan seputar server Linux, jaringan, atau cybersecurity? Langsung sapa lewat tautan di bawah.
               </p>
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                 <a
