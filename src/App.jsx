@@ -255,7 +255,7 @@ const PROJECTS = [
     description:
       "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
     tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
-    githubUrl: "https://github.com/N0CT1C-S",
+    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
     motif: "eclipse",
     featured: false,
   },
@@ -269,13 +269,12 @@ const PROJECTS = [
     description:
       "Server streaming media self-hosted di Ubuntu Server untuk mengatur dan memutar koleksi video lokal ke berbagai perangkat.",
     tech: ["Plex", "Ubuntu Server", "LAN Streaming", "Linux"],
-    liveUrl: "#projects",
-    githubUrl: "https://github.com/N0CT1C-S",
+    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
     motif: "labyrinth",
     featured: false,
   },
   {
-    id: "jellyfin-server",
+    id: "Website-Bot",
     image: "/images/jeffyln.png",
     code: "MISSION // 04",
     year: "2026",
@@ -284,7 +283,6 @@ const PROJECTS = [
     description:
       "Server media alternatif open-source di Ubuntu Server untuk streaming lokal bebas iklan, pengelolaan metadata, dan pemutaran lintas perangkat.",
     tech: ["Jellyfin", "Ubuntu Server", "Self-Hosted", "Linux"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S",
     motif: "crescent",
     featured: false,
@@ -314,7 +312,6 @@ const PROJECTS = [
     description:
       "Utilitas otomatisasi ringan untuk melakukan klik mouse berulang secara otomatis dengan pengaturan interval dan tombol pintas (hotkey).",
     tech: ["Python", "Automation", "Desktop Tool", "Linux"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S",
     motif: "obelisk",
     featured: false,
@@ -329,7 +326,6 @@ const PROJECTS = [
     description:
       "Alat pemindai port TCP berbasis Python yang ringan di Linux untuk diagnosa jaringan dan enumerasi port.",
     tech: ["Python", "TCP/IP", "Linux", "Cybersecurity"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S/port-scanner",
     motif: "obelisk",
     featured: false,
@@ -344,7 +340,6 @@ const PROJECTS = [
     description:
       "Alat sederhana untuk mengubah teks, tautan URL, atau kontak menjadi kode QR yang rapi dan siap diunduh.",
     tech: ["QR Code", "Utility", "Web / Python"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S",
     motif: "crescent",
     featured: false,
@@ -374,7 +369,6 @@ const PROJECTS = [
     description:
       "Dokumentasi Markdown terstruktur yang membahas bypass filter SQL Injection lewat XML encoding dan enumerasi database MySQL maupun MSSQL.",
     tech: ["Web Security", "SQLi", "Markdown", "React"],
-    liveUrl: "#projects",
     githubUrl: "https://github.com/N0CT1C-S",
     motif: "crescent",
     featured: true,
@@ -3539,6 +3533,7 @@ export default function App() {
                     className="mt-7 flex flex-wrap items-center gap-6 border-t pt-5"
                     style={{ borderColor: "var(--border-moon)" }}
                   >
+                    {project.liveUrl && (
                     <a
                       href={project.liveUrl}
                       target={
@@ -3565,6 +3560,7 @@ export default function App() {
                       <span>Demo Langsung</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
+                    )}
                     <a
                       href={project.githubUrl}
                       target={
