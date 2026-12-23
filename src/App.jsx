@@ -359,6 +359,20 @@ const PROJECTS = [
     motif: "crescent",
     featured: true,
   },
+  {
+    id: "dokumentasi",
+    image: "/images/nextcloud_icon_130873.webp",
+    code: "MISSION // 11",
+    year: "2026",
+    category: "Dokumentasi & Catatan",
+    title: "Dokumentasi Cloud & Server",
+    description:
+      "Kumpulan dokumentasi teknis setup server Linux, konfigurasi jaringan, Nginx reverse proxy, dan layanan self-hosted.",
+    tech: ["Markdown", "Linux", "Nginx", "Self-Hosted"],
+    githubUrl: "https://github.com/N0CT1C-S/Cloud-Dokumentasi-.git",
+    motif: "eclipse",
+    featured: false,
+  },
 ];
 
 const SOCIALS = [
@@ -961,6 +975,7 @@ function CommandTerminal({
 
 const PROJECT_FILTER_TABS = ["ALL", "CLOUD", "SECURITY", "TOOLS"];
 const PROJECT_FILTER_MAP = {
+  "dokumentasi": "CLOUD",
   "sigma-music": "CLOUD",
   "nextcloud-cloud": "CLOUD",
   "jellyfin-server": "CLOUD",
