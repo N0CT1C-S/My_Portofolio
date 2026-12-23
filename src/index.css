@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+html {
+scroll-behavior: smooth;
+overflow-x: clip;
+}
+
+body {
+margin: 0;
+background-color: #08090d;
+color: #d8dce8;
+font-family: 'Inter', system-ui, -apple-system, sans-serif;
+overflow-x: clip;
+}
+}
+
+.font-display {
+font-family: 'Cinzel', Georgia, serif;
+}
+
+.tracking-editorial {
+letter-spacing: 0.22em;
+}
+
+.tracking-wideTitle {
+letter-spacing: 0.08em;
+}

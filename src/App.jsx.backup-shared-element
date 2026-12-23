@@ -1,0 +1,3075 @@
+import Lenis from "lenis";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  Award,
+  CheckCircle2,
+  Cloud,
+  Code2,
+  Mail,
+  Menu,
+  Moon,
+  Network,
+  Shield,
+  Sun,
+  Terminal,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+
+/* ==========================================================================
+   PORTFOLIO DATA
+   ========================================================================== */
+const SITE = {
+  brandName: "SABIL",
+  fullName: "Muhammad Sabilillah Ramadhan",
+  nickname: "Sabil",
+  email: "hello@portofoliosigma.duckdns.org",
+  heroEyebrow: "SELAMAT DATANG DI DUNIAKU",
+  heroHeadingLines: ["BERJALAN DI ANTARA", "CAHAYA & BAYANGAN."],
+  roleSubtitle: "Cloud Engineering | Keamanan Siber | Jaringan",
+  heroDescription:
+    "Membangun infrastruktur Linux yang tangguh, sistem web self-hosted, dan praktik lab keamanan siber dari Cirebon, Indonesia. Dirancang dengan disiplin, kontras, dan presisi.",
+  copyrightName: "Muhammad Sabilillah Ramadhan",
+  footerTagline: "MENJAGA MALAM DIGITAL.",
+};
+
+const NAV_LINKS = [
+  { label: "Beranda", href: "#home" },
+  { label: "Tentang", href: "#about" },
+  { label: "Sertifikat", href: "#certs" },
+  { label: "Keahlian", href: "#skills" },
+  { label: "Proyek", href: "#projects" },
+  { label: "Kontak", href: "#contact" },
+];
+
+const ABOUT = {
+  eyebrow: "DOSSIER // 01",
+  heading: "DI BALIK TOPENG",
+  intro:
+    "Aku memandang cloud, jaringan, dan keamanan siber layaknya arsitek yang bekerja di balik bayangan—membuang hal yang tidak perlu sampai hanya tersisa struktur, ketahanan, dan kejelasan.",
+  journey:
+    "Sebagai siswa kelas 11 SMK jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia, aku biasa mengelola server VPS Linux, mengatur reverse proxy Nginx dengan SSL, serta berlatih lab keamanan web di PortSwigger, TryHackMe, dan Hack The Box.",
+  focus:
+    "Fokusku menggabungkan infrastruktur dan pengembangan perangkat lunak: bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native, serta antarmuka React + Tailwind yang bersih.",
+  philosophy:
+    "Kejernihan di tengah gelap. Sistem yang kuat tidak perlu berisik untuk dipercaya—ia bertahan lewat arsitektur, keamanan, dan ketelitian.",
+  pillars: [
+    {
+      index: "I",
+      label: "Disiplin",
+      value: "Alur kerja CLI Linux, riwayat Git rapi & operasional VPS yang aman",
+    },
+    {
+      index: "II",
+      label: "Karya",
+      value: "Hierarki visual rapi, layout responsif & animasi 3D yang terukur",
+    },
+    {
+      index: "III",
+      label: "Keamanan",
+      value: "Firewall UFW, SSL/TLS, diagnosa TCP/IP & latihan lab SQLi",
+    },
+  ],
+};
+
+const CERTIFICATIONS = [
+  {
+    id: "aws-tech-essentials",
+    image: "/images/AWS_Technical Esentials.jpg",
+    code: "CERT // 01",
+    title: "AWS Technical Essentials (Instruktur Indonesia)",
+    issuer: "AWS Training & Certification",
+    shortPenerbit: "AWS",
+    status: "NEW · DEC 2026",
+    type: "Course Completion",
+    credentialId: "AWS-TE-2026",
+    crest: "cloud",
+    featured: true,
+    description:
+      "Pemahaman dasar praktis tentang layanan inti AWS meliputi komputasi, penyimpanan, database, jaringan, dan keamanan dengan bimbingan instruktur resmi AWS.",
+    skills: [
+      "Amazon EC2",
+      "Amazon S3",
+      "AWS IAM",
+      "VPC",
+      "RDS",
+      "Cloud Security",
+    ],
+  },
+  {
+    id: "aws-cp-essentials",
+    image: "/images/Sertif_AWS_Cloud_Practitionerr.png",
+    code: "CERT // 02",
+    title: "AWS Cloud Practitioner Essentials",
+    issuer: "AWS Training & Certification",
+    shortPenerbit: "AWS",
+    status: "AUG 2026",
+    type: "Completion & Badge",
+    credentialId: "AWS-CPE-2026",
+    crest: "cloud",
+    featured: false,
+    description:
+      "Konsep inti komputasi awan, infrastruktur global AWS, model tanggung jawab bersama, skema harga, penagihan, dan dasar tata kelola cloud.",
+    skills: [
+      "Cloud Concepts",
+      "Global Infrastructure",
+      "Shared Responsibility",
+      "Billing & Pricing",
+    ],
+  },
+  {
+    id: "ibm-cyber-fundamentals",
+    image: "/images/IBM_Cybersecurty_Fundamentals.png",
+    code: "CERT // 03",
+    title: "Cybersecurity Fundamentals",
+    issuer: "IBM SkillsBuild",
+    shortPenerbit: "IBM",
+    status: "MAY 2026",
+    type: "Verified Digital Badge",
+    credentialId: "CREDLY-IBM-2026",
+    crest: "shield",
+    featured: false,
+    description:
+      "Dasar operasional keamanan siber, lanskap ancaman, konsep kriptografi, strategi pertahanan berlapis, dan dasar penanganan insiden.",
+    skills: [
+      "Threat Analysis",
+      "CIA Triad",
+      "Cryptography",
+      "Incident Response",
+    ],
+  },
+  {
+    id: "cisco-intro-cyber",
+    image: "/images/Introduction_to_Cybersecurity_certificate.png",
+    code: "CERT // 04",
+    title: "Introduction to Cybersecurity",
+    issuer: "Cisco Networking Academy",
+    shortPenerbit: "CISCO",
+    status: "MAY 2026",
+    type: "Certificate & Badge",
+    credentialId: "46ae0748-0695-4e7a-96b1-76a4307fdd38",
+    crest: "shield",
+    featured: false,
+    description:
+      "Konsep dasar pertahanan siber mencakup jenis serangan, kerentanan, perlindungan data pribadi maupun organisasi, serta pertahanan jaringan.",
+    skills: [
+      "Cyber Defense",
+      "Vulnerabilities",
+      "Data Protection",
+      "Threat Vectors",
+    ],
+  },
+  {
+    id: "cisco-networking-basics",
+    image: "/images/Networking_Basics_certificate.png",
+    code: "CERT // 05",
+    title: "Networking Basics",
+    issuer: "Cisco Networking Academy",
+    shortPenerbit: "CISCO",
+    status: "MAY 2026",
+    type: "Certificate & Badge",
+    credentialId: "f5a804e3-1b6a-4f66-9142-317ede698627",
+    crest: "network",
+    featured: false,
+    description:
+      "Prinsip penting jaringan komputer termasuk model OSI dan TCP/IP, pengalamatan IPv4/IPv6, routing, switching, dan diagnosa praktis.",
+    skills: [
+      "OSI & TCP/IP",
+      "IPv4 / IPv6",
+      "Routing & Switching",
+      "Diagnostics",
+    ],
+  },
+  {
+    id: "cisco-python-1",
+    image: "/images/Python_Essentials_1_certificate_.png",
+    code: "CERT // 06",
+    title: "Python Essentials 1",
+    issuer: "Cisco Networking Academy",
+    shortPenerbit: "CISCO",
+    status: "JUN 2026",
+    type: "Certificate & Badge",
+    credentialId: "d580072d-c36d-40c3-8cf0-ba7867ee3af6",
+    crest: "code",
+    featured: false,
+    description:
+      "Dasar pemrograman Python: tipe data, alur kontrol, perulangan, fungsi, struktur koleksi data, dan penanganan error (exception).",
+    skills: [
+      "Python Syntax",
+      "Control Flow",
+      "Data Structures",
+      "Functions",
+      "Exceptions",
+    ],
+  },
+];
+
+const SKILLS = [
+  {
+    index: "01",
+    name: "Cloud & VPS",
+    discipline: "Infrastruktur",
+    icon: "cloud",
+    items: ["AWS", "Ubuntu VPS", "Nginx", "Certbot SSL"],
+    note: "Menjalankan layanan self-hosted di balik reverse proxy Nginx dengan TLS otomatis.",
+  },
+  {
+    index: "02",
+    name: "Keamanan Siber",
+    discipline: "Pertahanan & Lab",
+    icon: "shield",
+    items: ["PortSwigger", "TryHackMe", "HTB", "UFW"],
+    note: "Praktik lab SQLi, penguatan firewall, dan dasar-dasar pertahanan sistem.",
+  },
+  {
+    index: "03",
+    name: "Jaringan",
+    discipline: "Konektivitas",
+    icon: "network",
+    items: ["Cisco Packet Tracer", "TCP/IP", "SSH", "DNS"],
+    note: "Pengalamatan IP, subnetting, dasar routing, dan akses remote VPS.",
+  },
+  {
+    index: "04",
+    name: "Linux & Dev",
+    discipline: "Lingkungan Kerja",
+    icon: "terminal",
+    items: ["EndeavourOS", "Python", "React + Vite", "Kotlin"],
+    note: "Menggunakan Linux berbasis Arch sehari-hari untuk membangun otomatisasi, API, dan aplikasi.",
+  },
+];
+
+const PROJECTS = [
+  {
+    id: "sigma-music",
+    image: "/images/SIGMA_MUSIC.jpeg",
+    code: "MISSION // 01",
+    year: "2026",
+    category: "Mobile & Backend",
+    title: "Σ-Music (Android Streaming)",
+    description:
+      "Aplikasi streaming musik Android berbasis Kotlin dengan backend API Python Flask/Gunicorn di Ubuntu VPS di balik Nginx dan Certbot SSL.",
+    tech: ["Kotlin", "Android", "Python Flask", "Ubuntu VPS", "Nginx"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "eclipse",
+    featured: true,
+  },
+  {
+    id: "nextcloud-cloud",
+    image: "/images/nextcloud_icon_130873.webp",
+    code: "MISSION // 02",
+    year: "2026",
+    category: "Cloud Self-Hosted",
+    title: "Nextcloud Personal Cloud",
+    description:
+      "Server penyimpanan cloud pribadi dan sinkronisasi file di Ubuntu Server untuk backup, manajemen dokumen, dan akses jarak jauh yang aman.",
+    tech: ["Nextcloud", "Ubuntu Server", "Nginx", "SSL/TLS"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "eclipse",
+    featured: false,
+  },
+  {
+    id: "plex-server",
+    image: "/images/plex.webp",
+    code: "MISSION // 03",
+    year: "2026",
+    category: "Server Media Rumahan",
+    title: "Plex Media Server",
+    description:
+      "Server streaming media self-hosted di Ubuntu Server untuk mengatur dan memutar koleksi video lokal ke berbagai perangkat.",
+    tech: ["Plex", "Ubuntu Server", "LAN Streaming", "Linux"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "labyrinth",
+    featured: false,
+  },
+  {
+    id: "jellyfin-server",
+    image: "/images/jeffyln.png",
+    code: "MISSION // 04",
+    year: "2026",
+    category: "Server Media Open-Source",
+    title: "Jellyfin Media Server",
+    description:
+      "Server media alternatif open-source di Ubuntu Server untuk streaming lokal bebas iklan, pengelolaan metadata, dan pemutaran lintas perangkat.",
+    tech: ["Jellyfin", "Ubuntu Server", "Self-Hosted", "Linux"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "crescent",
+    featured: false,
+  },
+  {
+    id: "whatsapp-bot",
+    image: "/images/LOGO_PROEJCT_BOT_WA.png",
+    code: "MISSION // 05",
+    year: "2026",
+    category: "Bot Otomatisasi",
+    title: "SIGMA WhatsApp Bot",
+    description:
+      "Bot WhatsApp Python berbasis neonize dan Gemini API dengan fitur tanya jawab !tanya serta pembuat stiker WebP 512×512.",
+    tech: ["Python", "neonize", "Gemini API", "WebP"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "labyrinth",
+    featured: false,
+  },
+  {
+    id: "auto-clicker",
+    image: "/images/autoliccker.png",
+    code: "MISSION // 06",
+    year: "2026",
+    category: "Alat Otomatisasi",
+    title: "Auto Clicker",
+    description:
+      "Utilitas otomatisasi ringan untuk melakukan klik mouse berulang secara otomatis dengan pengaturan interval dan tombol pintas (hotkey).",
+    tech: ["Python", "Automation", "Desktop Tool", "Linux"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "obelisk",
+    featured: false,
+  },
+  {
+    id: "port-scanner",
+    image: "/images/Nmap.png",
+    code: "MISSION // 07",
+    year: "2026",
+    category: "Utilitas Keamanan",
+    title: "TCP Port Scanner",
+    description:
+      "Alat pemindai port TCP berbasis Python yang ringan di Linux untuk diagnosa jaringan dan enumerasi port.",
+    tech: ["Python", "TCP/IP", "Linux", "Cybersecurity"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S/port-scanner",
+    motif: "obelisk",
+    featured: false,
+  },
+  {
+    id: "qr-generator",
+    image: "/images/proejct_QR.png",
+    code: "MISSION // 08",
+    year: "2026",
+    category: "Aplikasi Utilitas",
+    title: "QR Code Generator",
+    description:
+      "Alat sederhana untuk mengubah teks, tautan URL, atau kontak menjadi kode QR yang rapi dan siap diunduh.",
+    tech: ["QR Code", "Utility", "Web / Python"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "crescent",
+    featured: false,
+  },
+  {
+    id: "calculator-app",
+    image: "/images/KALKULATOR.png",
+    code: "MISSION // 09",
+    year: "2026",
+    category: "Aplikasi Web / Utilitas",
+    title: "Kalkulator",
+    description:
+      "Aplikasi kalkulator responsif dan bersih untuk perhitungan aritmatika harian dengan antarmuka minimalis.",
+    tech: ["JavaScript", "HTML/CSS", "UI"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "eclipse",
+    featured: false,
+  },
+  {
+    id: "sqli-writeups",
+    image: "/images/http-https.png",
+    code: "MISSION // 10",
+    year: "2026",
+    category: "Riset Keamanan & Web",
+    title: "PortSwigger SQLi Writeups",
+    description:
+      "Dokumentasi Markdown terstruktur yang membahas bypass filter SQL Injection lewat XML encoding dan enumerasi database MySQL maupun MSSQL.",
+    tech: ["Web Security", "SQLi", "Markdown", "React"],
+    liveUrl: "#projects",
+    githubUrl: "https://github.com/N0CT1C-S",
+    motif: "crescent",
+    featured: true,
+  },
+];
+
+const SOCIALS = [
+  {
+    label: "Email",
+    handle: "hello@portofoliosigma.duckdns.org",
+    href: "mailto:hello@portofoliosigma.duckdns.org",
+    type: "email",
+  },
+  {
+    label: "GitHub",
+    handle: "github.com/N0CT1C-S",
+    href: "https://github.com/N0CT1C-S",
+    type: "github",
+  },
+  {
+    label: "LinkedIn",
+    handle: "linkedin.com/in/your-username",
+    href: "#contact",
+    type: "linkedin",
+  },
+  {
+    label: "Instagram",
+    handle: "@your.username",
+    href: "#contact",
+    type: "instagram",
+  },
+];
+
+/* ==========================================================================
+   HOOKS & SHARED UI / SVG COMPONENTS
+   ========================================================================== */
+
+function playPersonaSound() {
+  try {
+    const sfx = new Audio("/audio/switch.mp3");
+    sfx.volume = 0.7;
+    sfx.play().catch(() => {});
+  } catch {}
+}
+
+function useReveal() {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return [ref, visible];
+}
+
+function CrestIcon({ type, className = "h-5 w-5" }) {
+  switch (type) {
+    case "cloud":
+      return <Cloud className={className} />;
+    case "shield":
+      return <Shield className={className} />;
+    case "network":
+      return <Network className={className} />;
+    case "terminal":
+      return <Terminal className={className} />;
+    case "code":
+      return <Code2 className={className} />;
+    default:
+      return <Award className={className} />;
+  }
+}
+
+function GithubIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
+
+function LinkedinIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="20" height="20" x="2" y="2" rx="4" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+    </svg>
+  );
+}
+
+function MoonLogo({ isLight, persona, className = "h-6 w-6" }) {
+  const isFufufafa = persona === "fufufafa";
+  const src = isLight
+    ? "/images/mr_knight_atas_home.png"
+    : isFufufafa
+      ? "/profile/kucing%20(2).jpg"
+      : "/images/atas_home.jpg";
+
+  return (
+    <img
+      src={src}
+      alt="Logo"
+      className={`${className} rounded-full object-cover border transition-all duration-300`}
+      style={{
+        borderColor: isLight ? "#9E7C3E" : isFufufafa ? "#E05263" : "#B99A61",
+      }}
+    />
+  );
+}
+
+function HorusDivider({ isLight, className = "" }) {
+  const accent = isLight ? "#9E7C3E" : "#B99A61";
+  const stroke = isLight ? "#14161A" : "#D8DCE8";
+  return (
+    <div className={`flex items-center gap-4 ${className}`} aria-hidden="true">
+      <div
+        className="h-px flex-1"
+        style={{
+          background: `linear-gradient(to right, transparent, ${accent}66)`,
+        }}
+      />
+      <svg width="46" height="16" viewBox="0 0 46 16" fill="none">
+        <path
+          d="M23 1L29 8L23 15L17 8L23 1Z"
+          stroke={accent}
+          strokeWidth="1"
+          strokeOpacity="0.85"
+        />
+        <circle cx="23" cy="8" r="1.6" fill={stroke} fillOpacity="0.9" />
+        <path
+          d="M1 8H13M33 8H45"
+          stroke={stroke}
+          strokeOpacity="0.3"
+          strokeWidth="1"
+        />
+      </svg>
+      <div
+        className="h-px flex-1"
+        style={{
+          background: `linear-gradient(to left, transparent, ${accent}66)`,
+        }}
+      />
+    </div>
+  );
+}
+
+function CornerBrackets({ accent = false }) {
+  const color = accent ? "var(--accent-gold)" : "var(--bracket-color)";
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -left-px h-3.5 w-3.5 border-l border-t"
+        style={{ borderColor: color }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-px -right-px h-3.5 w-3.5 border-r border-t"
+        style={{ borderColor: color }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px -left-px h-3.5 w-3.5 border-l border-b"
+        style={{ borderColor: color }}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px -right-px h-3.5 w-3.5 border-r border-b"
+        style={{ borderColor: color }}
+      />
+    </>
+  );
+}
+
+function StarfieldParticles({ isLight }) {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId;
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    const particles = Array.from({ length: 24 }, (_, i) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.3 + 0.4,
+      vy: -(Math.random() * 0.16 + 0.04),
+      vx: (Math.random() - 0.5) * 0.08,
+      alpha: Math.random() * 0.28 + 0.08,
+      gold: i % 5 === 0,
+    }));
+
+    const onResize = () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (isLight) {
+          ctx.fillStyle = p.gold
+            ? `rgba(158,124,62,${p.alpha})`
+            : `rgba(20,22,26,${p.alpha * 0.5})`;
+        } else {
+          ctx.fillStyle = p.gold
+            ? `rgba(185,154,97,${p.alpha})`
+            : `rgba(216,220,232,${p.alpha})`;
+        }
+        ctx.fill();
+      }
+      animId = requestAnimationFrame(draw);
+    };
+
+    window.addEventListener("resize", onResize);
+    draw();
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [isLight]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-10 h-full w-full opacity-75"
+      style={{ willChange: "transform", transform: "translateZ(0)" }}
+    />
+  );
+}
+
+function MoonLabyrinthArt({ isLight, className = "" }) {
+  const stroke = isLight ? "#14161A" : "#D8DCE8";
+  const fill = isLight ? "#F6F5F1" : "#08090D";
+  const accent = isLight ? "#9E7C3E" : "#B99A61";
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <circle
+        cx="200"
+        cy="200"
+        r="176"
+        stroke={stroke}
+        strokeOpacity="0.16"
+        strokeWidth="1"
+        strokeDasharray="88 22"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="144"
+        stroke={accent}
+        strokeOpacity="0.45"
+        strokeWidth="1.5"
+        strokeDasharray="110 18"
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="112"
+        stroke={stroke}
+        strokeOpacity="0.28"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M236 106A98 98 0 1 0 236 294A74 74 0 0 1 236 106Z"
+        fill={stroke}
+        fillOpacity={isLight ? 0.9 : 0.88}
+      />
+      <path
+        d="M200 58L210 74L200 90L190 74Z"
+        stroke={accent}
+        strokeWidth="1.2"
+        fill={fill}
+      />
+      <circle
+        cx="200"
+        cy="200"
+        r="16"
+        stroke={accent}
+        strokeWidth="1.2"
+        strokeOpacity="0.8"
+      />
+    </svg>
+  );
+}
+
+function KhonsuMonolithArt({ isLight, className = "" }) {
+  const bg = isLight ? "#EFECE5" : "#0D0F15";
+  const primary = isLight ? "#14161A" : "#D8DCE8";
+  const accent = isLight ? "#9E7C3E" : "#B99A61";
+  return (
+    <svg
+      viewBox="0 0 420 520"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect width="420" height="520" fill={bg} />
+      <g stroke={primary} strokeOpacity="0.1" strokeWidth="1">
+        <line x1="60" y1="0" x2="60" y2="520" />
+        <line x1="360" y1="0" x2="360" y2="520" />
+        <circle cx="210" cy="180" r="110" />
+      </g>
+      <circle
+        cx="210"
+        cy="180"
+        r="82"
+        stroke={accent}
+        strokeOpacity="0.35"
+        strokeDasharray="6 6"
+      />
+      <path
+        d="M168 175C168 134 186 112 210 112C234 112 252 134 252 175C252 212 234 238 210 238C186 238 168 212 168 175Z"
+        fill={primary}
+        fillOpacity="0.88"
+      />
+      <path d="M219 136A16 16 0 1 0 219 162A12 12 0 0 1 219 136Z" fill={bg} />
+      <path d="M184 173L200 179L184 181Z" fill={bg} />
+      <path d="M236 173L220 179L236 181Z" fill={bg} />
+      <path
+        d="M88 520L116 286L182 254L210 342L238 254L304 286L332 520Z"
+        fill={primary}
+        fillOpacity="0.82"
+      />
+      <path d="M182 254L210 342L238 254L226 244L210 264L194 244Z" fill={bg} />
+      <path d="M210 278L200 398L210 426L220 398Z" fill={bg} />
+      <text
+        x="210"
+        y="486"
+        textAnchor="middle"
+        fill={accent}
+        fontSize="10"
+        letterSpacing="4"
+        fontFamily="Inter, sans-serif"
+      >
+        {isLight ? "MR. KNIGHT · EXECUTIVE" : "MOON KNIGHT · NIGHT OPS"}
+      </text>
+    </svg>
+  );
+}
+
+function ProjectMotif({ motif = "eclipse", code = "01", isLight }) {
+  const bg = isLight ? "#ECE9E1" : "#0C0E14";
+  const stroke = isLight ? "#14161A" : "#D8DCE8";
+  const accent = isLight ? "#9E7C3E" : "#B99A61";
+  const muted = isLight ? "#525866" : "#858B9B";
+  return (
+    <svg
+      viewBox="0 0 800 500"
+      fill="none"
+      className="h-full w-full object-cover"
+      aria-hidden="true"
+    >
+      <rect width="800" height="500" fill={bg} />
+      <g stroke={stroke} strokeOpacity="0.06" strokeWidth="1">
+        <line x1="0" y1="250" x2="800" y2="250" />
+        <line x1="400" y1="0" x2="400" y2="500" />
+      </g>
+      {motif === "eclipse" && (
+        <g>
+          <circle
+            cx="400"
+            cy="250"
+            r="130"
+            stroke={stroke}
+            strokeOpacity="0.22"
+            strokeWidth="1"
+          />
+          <circle
+            cx="400"
+            cy="250"
+            r="98"
+            stroke={accent}
+            strokeOpacity="0.45"
+            strokeWidth="1"
+            strokeDasharray="10 8"
+          />
+          <circle
+            cx="400"
+            cy="250"
+            r="68"
+            fill={bg}
+            stroke={stroke}
+            strokeOpacity="0.7"
+            strokeWidth="1.2"
+          />
+        </g>
+      )}
+      {motif === "labyrinth" && (
+        <g stroke={stroke} fill="none">
+          <circle
+            cx="400"
+            cy="250"
+            r="144"
+            strokeOpacity="0.18"
+            strokeWidth="1.5"
+            strokeDasharray="140 30"
+          />
+          <circle
+            cx="400"
+            cy="250"
+            r="106"
+            stroke={accent}
+            strokeOpacity="0.45"
+            strokeWidth="1.5"
+            strokeDasharray="80 24"
+          />
+          <circle
+            cx="400"
+            cy="250"
+            r="66"
+            strokeOpacity="0.5"
+            strokeWidth="1.5"
+          />
+          <circle cx="400" cy="250" r="14" fill={stroke} fillOpacity="0.75" />
+        </g>
+      )}
+      {motif === "obelisk" && (
+        <g>
+          <polygon
+            points="400,82 448,158 468,420 332,420 352,158"
+            fill="none"
+            stroke={stroke}
+            strokeOpacity="0.45"
+            strokeWidth="1.2"
+          />
+          <polygon
+            points="400,82 448,158 400,176 352,158"
+            fill={accent}
+            fillOpacity="0.25"
+          />
+          <circle
+            cx="400"
+            cy="228"
+            r="24"
+            stroke={accent}
+            strokeOpacity="0.6"
+            strokeWidth="1"
+          />
+        </g>
+      )}
+      {motif === "crescent" && (
+        <g>
+          <circle
+            cx="400"
+            cy="250"
+            r="140"
+            stroke={stroke}
+            strokeOpacity="0.12"
+            strokeWidth="1"
+          />
+          <path
+            d="M432 146A108 108 0 1 0 432 354A80 80 0 0 1 432 146Z"
+            fill={stroke}
+            fillOpacity="0.82"
+          />
+          <path
+            d="M400 94L412 114L400 134L388 114Z"
+            stroke={accent}
+            strokeOpacity="0.7"
+            strokeWidth="1"
+          />
+        </g>
+      )}
+      <text
+        x="34"
+        y="464"
+        fill={muted}
+        fontSize="11"
+        letterSpacing="4"
+        fontFamily="Inter, sans-serif"
+      >
+        {code}
+      </text>
+    </svg>
+  );
+}
+
+/* ==========================================================================
+   3D UTILITY COMPONENTS
+   ========================================================================== */
+function Tilt3D({
+  children,
+  className = "",
+  maxTilt = 7,
+  scale = 1.01,
+  glare = false,
+}) {
+  const ref = useRef(null);
+  const [style, setStyle] = useState({
+    transform: "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)",
+    transition: "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
+  });
+  const [glarePos, setGlarePos] = useState({ x: 50, y: 50, opacity: 0 });
+
+  const handleMove = (e) => {
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+    const rx = (0.5 - py) * maxTilt * 2;
+    const ry = (px - 0.5) * maxTilt * 2;
+    setStyle({
+      transform: `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale3d(${scale},${scale},${scale})`,
+      transition: "transform 0.1s ease-out",
+    });
+    if (glare) {
+      setGlarePos({ x: px * 100, y: py * 100, opacity: 0.14 });
+    }
+  };
+
+  const handleLeave = () => {
+    setStyle({
+      transform:
+        "perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)",
+      transition: "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+    if (glare) setGlarePos((p) => ({ ...p, opacity: 0 }));
+  };
+
+  return (
+    <div
+      ref={ref}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      style={{
+        ...style,
+        transformStyle: "preserve-3d",
+        willChange: "transform",
+      }}
+      className={`relative ${className}`}
+    >
+      {children}
+      {glare && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+          style={{
+            opacity: glarePos.opacity,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, var(--accent-gold), transparent 58%)`,
+          }}
+        />
+      )}
+    </div>
+  );
+}
+
+function MoonKnightHeroArt({ isLight, className = "" }) {
+  const hood = isLight ? "#ECEAE4" : "#151822";
+  const hoodShade = isLight ? "#D8D4C9" : "#0B0D14";
+  const stroke = isLight ? "#14161A" : "#D8DCE8";
+  const accent = isLight ? "#9E7C3E" : "#B99A61";
+  const eye = isLight ? "#14161A" : "#FFFFFF";
+
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="mkGlow" cx="50%" cy="42%" r="46%">
+          <stop
+            offset="0%"
+            stopColor={isLight ? "#9E7C3E" : "#D8DCE8"}
+            stopOpacity={isLight ? "0.28" : "0.35"}
+          />
+          <stop
+            offset="100%"
+            stopColor={isLight ? "#F6F5F1" : "#08090D"}
+            stopOpacity="0"
+          />
+        </radialGradient>
+        <linearGradient
+          id="mkHoodGrad"
+          x1="200"
+          y1="68"
+          x2="200"
+          y2="338"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor={hood} />
+          <stop offset="100%" stopColor={hoodShade} />
+        </linearGradient>
+      </defs>
+
+      {/* Ambient Aura */}
+      <circle cx="200" cy="196" r="148" fill="url(#mkGlow)" />
+
+      {/* Outer Cape / Shoulders */}
+      <path
+        d="M84 334L118 228L152 146L200 94L248 146L282 228L316 334L266 312L200 342L134 312Z"
+        fill="url(#mkHoodGrad)"
+        stroke={stroke}
+        strokeOpacity="0.45"
+        strokeWidth="1.4"
+      />
+
+      {/* Inner Hood Shadow */}
+      <path
+        d="M148 148L200 108L252 148L244 238L200 264L156 238Z"
+        fill={isLight ? "#1B1E24" : "#06070B"}
+        stroke={accent}
+        strokeOpacity="0.5"
+        strokeWidth="1.2"
+      />
+
+      {/* Sculpted Mask Face */}
+      <path
+        d="M166 154L200 130L234 154L228 226L200 248L172 226Z"
+        fill={isLight ? "#F8F7F3" : "#D8DCE8"}
+        fillOpacity={isLight ? "0.96" : "0.9"}
+      />
+
+      {/* Forehead Crescent Emblem */}
+      <path
+        d="M206 142A12 12 0 1 0 206 164A9 9 0 0 1 206 142Z"
+        fill={isLight ? "#9E7C3E" : "#08090D"}
+      />
+
+      {/* Glowing Eyes */}
+      <path d="M174 176L194 183L175 186Z" fill={eye} />
+      <path d="M226 176L206 183L225 186Z" fill={eye} />
+
+      {/* Bandage / Mask Seam Lines */}
+      <path
+        d="M169 198L200 204L231 198M172 214L200 220L228 214"
+        stroke={isLight ? "#14161A" : "#08090D"}
+        strokeOpacity="0.22"
+        strokeWidth="1"
+      />
+
+      {/* Chest Crescent Relic */}
+      <path
+        d="M210 278A22 22 0 1 0 210 314A16.5 16.5 0 0 1 210 278Z"
+        fill={accent}
+        fillOpacity="0.92"
+      />
+    </svg>
+  );
+}
+
+function HeroRelic3D({ isLight, persona, spinKey, pointer }) {
+  const isFufufafa = persona === "fufufafa";
+  const ringBorder = isLight ? "rgba(20,22,26,0.22)" : "rgba(216,220,232,0.24)";
+  const gold = isLight ? "#9E7C3E" : isFufufafa ? "#E05263" : "#B99A61";
+  const tiltX = pointer.y * -14;
+  const tiltY = pointer.x * 18;
+
+  return (
+    <div
+      className="relative flex h-[340px] w-[340px] items-center justify-center sm:h-[430px] sm:w-[430px] lg:h-[500px] lg:w-[500px]"
+      style={{ perspective: "1300px" }}
+      aria-hidden="true"
+    >
+      <div
+        className="relative flex h-full w-full items-center justify-center"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: `rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`,
+          transition: "transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)",
+          willChange: "transform",
+        }}
+      >
+        <div
+          key={spinKey}
+          className="mk-relic-spin relative flex h-full w-full items-center justify-center"
+          style={{ transformStyle: "preserve-3d" }}
+        >
+          <div
+            className="absolute h-[78%] w-[78%] rounded-full blur-3xl"
+            style={{
+              transform: "translateZ(-90px)",
+              background: isLight
+                ? "radial-gradient(circle, rgba(159,126,65,0.2) 0%, rgba(246,245,241,0) 70%)"
+                : "radial-gradient(circle, rgba(216,220,232,0.22) 0%, rgba(185,154,97,0.1) 42%, rgba(8,9,13,0) 72%)",
+            }}
+          />
+
+          <div
+            className="mk-orbit-1 absolute h-[92%] w-[92%] rounded-full"
+            style={{
+              border: `1px solid ${gold}`,
+              opacity: isLight ? 0.52 : 0.44,
+              transformStyle: "preserve-3d",
+              boxShadow: `0 0 28px ${isLight ? "rgba(159,126,65,0.14)" : "rgba(185,154,97,0.16)"}`,
+            }}
+          >
+            <span
+              className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border"
+              style={{
+                borderColor: gold,
+                backgroundColor: "var(--bg-primary)",
+              }}
+            />
+          </div>
+
+          <div
+            className="mk-orbit-2 absolute h-[78%] w-[78%] rounded-full"
+            style={{
+              border: `1.5px dashed ${ringBorder}`,
+              transformStyle: "preserve-3d",
+            }}
+          />
+
+          <div
+            className="mk-orbit-3 absolute h-[64%] w-[64%] rounded-full"
+            style={{
+              border: `1px solid ${ringBorder}`,
+              borderTopColor: gold,
+              borderBottomColor: gold,
+              opacity: 0.78,
+              transformStyle: "preserve-3d",
+            }}
+          />
+
+          <div
+            className="absolute flex h-[54%] w-[54%] items-center justify-center rounded-full border"
+            style={{
+              transform: "translateZ(-24px)",
+              borderColor: "var(--border-moon)",
+              backgroundColor: isLight
+                ? "rgba(255,255,255,0.55)"
+                : "rgba(17,19,26,0.55)",
+            }}
+          />
+
+          <div
+            className="relative flex h-[62%] w-[62%] items-center justify-center"
+            style={{
+              transform: "translateZ(36px)",
+              filter: isLight
+                ? "drop-shadow(0 18px 34px rgba(20,22,26,0.18))"
+                : "drop-shadow(0 20px 44px rgba(216,220,232,0.18))",
+            }}
+          >
+            <img
+              src={
+                isLight
+                  ? "/images/Ksatria%20Bulan.jpg"
+                  : isFufufafa
+                    ? "/profile/kucing%20(2).jpg"
+                    : "/profile/moonight.jpg"
+              }
+              alt={
+                isLight ? "Mr. Knight" : isFufufafa ? "Fufufafa" : "Moon Knight"
+              }
+              className="h-full w-full rounded-full object-cover object-center border"
+              style={{
+                borderColor: "var(--accent-gold)",
+                boxShadow: isLight
+                  ? "0 0 36px rgba(158,124,62,0.28)"
+                  : "0 0 42px rgba(216,220,232,0.22)",
+              }}
+            />
+          </div>
+
+          <div
+            className="absolute h-[42%] w-[42%] rounded-full border"
+            style={{
+              transform: "translateZ(72px)",
+              borderColor: gold,
+              opacity: 0.25,
+            }}
+          />
+          <span
+            className="absolute -bottom-7 sm:-bottom-9 text-[9px] uppercase tracking-[0.34em]"
+            style={{
+              transform: "translateZ(88px)",
+              color: gold,
+            }}
+          >
+            {isLight ? "MR. KNIGHT" : isFufufafa ? "FUFUFAFA" : "MOON KNIGHT"}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function EclipseTransitionVeil({ active, targetPersona }) {
+  if (!active) return null;
+  const toLight = targetPersona === "mr";
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[140] flex items-center justify-center overflow-hidden"
+      style={{ perspective: "1400px" }}
+    >
+      <div
+        className="mk-eclipse-veil absolute inset-0"
+        style={{
+          background: toLight
+            ? "radial-gradient(circle at center, rgba(246,245,241,0.92) 0%, rgba(159,126,65,0.22) 48%, rgba(8,9,13,0.45) 100%)"
+            : "radial-gradient(circle at center, rgba(8,9,13,0.94) 0%, rgba(185,154,97,0.24) 48%, rgba(246,245,241,0.3) 100%)",
+        }}
+      />
+      <div
+        className="mk-eclipse-prism relative flex h-48 w-48 items-center justify-center rounded-full border"
+        style={{
+          borderColor: toLight ? "#9F7E41" : "#B99A61",
+          backgroundColor: toLight
+            ? "rgba(246,245,241,0.88)"
+            : "rgba(8,9,13,0.88)",
+          boxShadow: `0 0 80px ${toLight ? "rgba(159,126,65,0.35)" : "rgba(185,154,97,0.4)"}`,
+          transformStyle: "preserve-3d",
+        }}
+      >
+        <MoonLogo
+          isLight={toLight}
+          persona={targetPersona}
+          className="h-16 w-16"
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   CERTIFICATE PREVIEW MODAL
+   ========================================================================== */
+function CertificateModal({ cert, isLight, previewRef, onTutup, onVerify }) {
+  useEffect(() => {
+    if (!cert) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onTutup();
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [cert, onTutup]);
+
+  if (!cert) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cert-modal-title"
+      className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6"
+    >
+      <div
+        onClick={onTutup}
+        className="absolute inset-0 transition-opacity"
+        style={{
+          backgroundColor: isLight
+            ? "rgba(20, 22, 26, 0.55)"
+            : "rgba(4, 5, 8, 0.84)",
+          backdropFilter: "blur(6px)",
+        }}
+      />
+
+      <div
+        className="mk-modal-enter relative z-10 max-h-[90vh] w-full max-w-3xl overflow-y-auto border p-5 shadow-2xl sm:p-8"
+        style={{
+          backgroundColor: "var(--bg-surface)",
+          borderColor: "var(--accent-gold)",
+          color: "var(--text-primary)",
+        }}
+      >
+        <CornerBrackets accent />
+
+        <div
+          className="flex items-start justify-between gap-4 border-b pb-5"
+          style={{ borderColor: "var(--border-moon)" }}
+        >
+          <div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--accent-gold)" }}
+            >
+              {cert.code} · {cert.status}
+            </p>
+            <h3
+              id="cert-modal-title"
+              className="mt-2 font-display text-2xl font-medium tracking-wide sm:text-3xl"
+            >
+              {cert.title}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onTutup}
+            aria-label="Tutup certificate preview"
+            className="flex h-10 w-10 shrink-0 items-center justify-center border transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+            style={{
+              borderColor: "var(--border-moon)",
+              color: "var(--text-primary)",
+            }}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        <div
+          className="relative mt-6 overflow-hidden border p-3 text-center sm:p-4"
+          style={{
+            backgroundColor: "var(--bg-primary)",
+            borderColor: "var(--border-moon)",
+          }}
+        >
+          <div
+            className="pointer-events-none absolute inset-2 border"
+            style={{ borderColor: "var(--accent-gold)", opacity: 0.35 }}
+          />
+          {cert.image ? (
+            <img
+                        ref={(el) => {
+                          certImgRefs.current[cert.id] = el;
+                        }}
+                        src={cert.image}
+                        alt={cert.title}
+                        className="relative z-10 mx-auto max-h-[420px] w-full object-contain"
+                      />
+          ) : (
+            <div className="relative z-10 flex flex-col items-center p-4">
+              <div
+                className="flex h-12 w-12 items-center justify-center border"
+                style={{
+                  borderColor: "var(--accent-gold)",
+                  color: "var(--accent-gold)",
+                }}
+              >
+                <CrestIcon type={cert.crest} className="h-6 w-6" />
+              </div>
+              <p
+                className="mt-4 text-[10px] uppercase tracking-[0.28em]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Sertifikat Pencapaian
+              </p>
+              <p
+                className="mt-2 text-xs uppercase tracking-editorial"
+                style={{ color: "var(--accent-gold)" }}
+              >
+                {cert.issuer}
+              </p>
+              <HorusDivider isLight={isLight} className="my-5 w-48" />
+              <p
+                className="text-[11px] uppercase tracking-[0.2em]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Diberikan Kepada
+              </p>
+              <p
+                className="mt-2 font-display text-xl font-semibold tracking-wide sm:text-2xl"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {SITE.fullName}
+              </p>
+              <p
+                className="mt-3 max-w-md text-xs leading-6 sm:text-sm"
+                style={{ color: "var(--text-muted)" }}
+              >
+                {cert.description}
+              </p>
+              <p
+                className="mt-5 text-[10px] uppercase tracking-[0.22em]"
+                style={{ color: "var(--accent-gold)" }}
+              >
+                [ Ready for PNG / JPG Scan Replacement ]
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div
+          className="mt-6 grid grid-cols-1 gap-4 border-y py-5 sm:grid-cols-2"
+          style={{ borderColor: "var(--border-moon)" }}
+        >
+          <div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Penerbit
+            </p>
+            <p className="mt-1 text-sm font-medium">{cert.issuer}</p>
+          </div>
+          <div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Pemilik
+            </p>
+            <p className="mt-1 text-sm font-medium">{SITE.fullName}</p>
+          </div>
+          <div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--text-muted)" }}
+            >
+              Status / Tipe
+            </p>
+            <p className="mt-1 text-sm">
+              {cert.status} — {cert.type}
+            </p>
+          </div>
+          <div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--text-muted)" }}
+            >
+              ID Kredensial
+            </p>
+            <p className="mt-1 font-mono text-sm">{cert.credentialId}</p>
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <p
+            className="text-[10px] uppercase tracking-editorial"
+            style={{ color: "var(--text-muted)" }}
+          >
+            Keahlian yang Dipelajari
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {cert.skills.map((skill) => (
+              <li
+                key={skill}
+                className="border px-3 py-1 text-[10px] uppercase tracking-[0.16em]"
+                style={{
+                  borderColor: "var(--border-moon)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-7 flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            onClick={onTutup}
+            className="border px-6 py-3 text-[11px] uppercase tracking-editorial transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+            style={{
+              borderColor: "var(--border-moon)",
+              color: "var(--text-primary)",
+            }}
+          >
+            Tutup
+          </button>
+          <button
+            type="button"
+            onClick={() => onVerify(cert)}
+            className="inline-flex items-center gap-2 border px-6 py-3 text-[11px] font-medium uppercase tracking-editorial transition-colors"
+            style={{
+              backgroundColor: "var(--accent-gold)",
+              borderColor: "var(--accent-gold)",
+              color: isLight ? "#FFFFFF" : "#08090D",
+            }}
+          >
+            <CheckCircle2 className="h-3.5 w-3.5" />
+            <span>Verifikasi Kredensial</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================================================
+   MAIN APP COMPONENT
+   ========================================================================== */
+export default function App() {
+  const [persona, setPersona] = useState("moon");
+  const [bootLoading, setBootLoading] = useState(true);
+  const [bootClosing, setBootClosing] = useState(false);
+  const [bootFrame, setBootFrame] = useState(0);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
+  const bgmRef = useRef(null);
+
+  useEffect(() => {
+    const audio = new Audio("/audio/bgm.mp3");
+    audio.loop = true;
+    audio.volume = 0.35;
+    bgmRef.current = audio;
+    return () => {
+      audio.pause();
+      bgmRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBootFrame((f) => (f + 1) % 3);
+    }, 1000);
+    const t1 = setTimeout(() => setBootClosing(true), 2950);
+    const t2 = setTimeout(() => setBootLoading(false), 3450);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
+  }, []);
+
+  const toggleBgm = () => {
+    const audio = bgmRef.current;
+    if (!audio) return;
+    if (bgmPlaying) {
+      audio.pause();
+      setBgmPlaying(false);
+    } else {
+      audio
+        .play()
+        .then(() => setBgmPlaying(true))
+        .catch(() => {
+          showToast("Taruh file lagu di public/audio/bgm.mp3 dulu.");
+        });
+    }
+  };
+  const isLight = persona === "mr";
+  const isFufufafa = persona === "fufufafa";
+
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("#home");
+  const heroTextRef = useRef(null);
+  const heroRelicRef = useRef(null);
+  const heroGlowRef = useRef(null);
+  const certImgRefs = useRef({});
+  const modalCertImgRef = useRef(null);
+  const lastCertRectRef = useRef(null);
+  const [selectedCert, setSelectedCert] = useState(null);
+  const certCardImgRefs = useRef({});
+  const modalCertPreviewRef = useRef(null);
+
+  const animateSharedCertFlyer = (src, alt, fromRect, toRect) => {
+    if (!src || !fromRect || !toRect || !fromRect.width || !toRect.height || !toRect.width) return;
+    const flyer = document.createElement("img");
+    flyer.src = src;
+    flyer.alt = alt || "Sertifikat";
+    flyer.style.position = "fixed";
+    flyer.style.left = `${fromRect.left}px`;
+    flyer.style.top = `${fromRect.top}px`;
+    flyer.style.width = `${fromRect.width}px`;
+    flyer.style.height = `${fromRect.height}px`;
+    flyer.style.objectFit = "contain";
+    flyer.style.zIndex = "220";
+    flyer.style.pointerEvents = "none";
+    flyer.style.backgroundColor = "var(--bg-primary)";
+    flyer.style.border = "1px solid var(--accent-gold)";
+    flyer.style.boxShadow = "0 24px 60px rgba(0, 0, 0, 0.55)";
+    flyer.style.transformOrigin = "top left";
+    flyer.style.willChange = "transform, opacity";
+    flyer.style.transition = "transform 480ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease";
+
+    document.body.appendChild(flyer);
+
+    const scaleX = toRect.width / fromRect.width;
+    const scaleY = toRect.height / fromRect.height;
+    const dx = toRect.left - fromRect.left;
+    const dy = toRect.top - fromRect.top;
+
+    requestAnimationFrame(() => {
+      flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${scaleX}, ${scaleY})`;
+    });
+
+    setTimeout(() => {
+      flyer.style.opacity = "0";
+    }, 360);
+
+    setTimeout(() => {
+      flyer.remove();
+    }, 540);
+  };
+
+  const openCertShared = (cert) => {
+    const cardEl = certCardImgRefs.current[cert.id];
+    const fromRect = cardEl ? cardEl.getBoundingClientRect() : null;
+
+    setSelectedCert(cert);
+
+    if (fromRect && cert.image) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const targetEl = modalCertPreviewRef.current;
+          const toRect = targetEl ? targetEl.getBoundingClientRect() : null;
+          if (!toRect) return;
+          targetEl.style.opacity = "0";
+          animateSharedCertFlyer(cert.image, cert.title, fromRect, toRect);
+          setTimeout(() => {
+            if (modalCertPreviewRef.current) {
+              modalCertPreviewRef.current.style.transition = "opacity 180ms ease";
+              modalCertPreviewRef.current.style.opacity = "1";
+            }
+          }, 320);
+        });
+      });
+    }
+  };
+  const [toast, setToast] = useState(null);
+  const [spinKey, setSpinKey] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionTarget, setTransitionTarget] = useState("moon");
+  const [heroPointer, setHeroPointer] = useState({ x: 0, y: 0 });
+  const toastTimer = useRef(null);
+  const transTimer = useRef(null);
+  const [aboutRef, aboutVisible] = useReveal();
+  const [certsRef, certsVisible] = useReveal();
+  const [skillsRef, skillsVisible] = useReveal();
+  const [projectsRef, projectsVisible] = useReveal();
+  const [contactRef, contactVisible] = useReveal();
+
+  const showToast = useCallback((message) => {
+    setToast(message);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 3400);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+      if (transTimer.current) clearTimeout(transTimer.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4,
+    });
+
+    let lastScrolled = false;
+    let rafId;
+
+    const applyParallax = (y) => {
+      const isNowScrolled = y > 32;
+      if (isNowScrolled !== lastScrolled) {
+        lastScrolled = isNowScrolled;
+        setScrolled(isNowScrolled);
+      }
+      if (heroTextRef.current) {
+        heroTextRef.current.style.transform = `translate3d(0, ${Math.min(y * 0.22, 120)}px, 0)`;
+      }
+      if (heroRelicRef.current) {
+        heroRelicRef.current.style.transform = `translate3d(0, ${Math.min(y * 0.08, 60)}px, 0)`;
+      }
+      if (heroGlowRef.current) {
+        heroGlowRef.current.style.transform = `translate3d(0, ${Math.min(y * 0.04, 40)}px, 0)`;
+      }
+    };
+
+    lenis.on("scroll", ({ scroll }) => applyParallax(scroll));
+
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = NAV_LINKS.map((l) =>
+      document.querySelector(l.href),
+    ).filter(Boolean);
+    if (!sections.length || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHref(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-38% 0px -50% 0px", threshold: 0.05 },
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
+  const togglePersona = () => {
+    const order = ["moon", "mr", "fufufafa"];
+    const next = order[(order.indexOf(persona) + 1) % order.length];
+    playPersonaSound(next);
+    setTransitionTarget(next);
+    setIsTransitioning(true);
+    setSpinKey((k) => k + 1);
+    setPersona(next);
+    if (transTimer.current) clearTimeout(transTimer.current);
+    transTimer.current = setTimeout(() => setIsTransitioning(false), 760);
+  };
+
+  const pointerRaf = useRef(null);
+  const handleHeroPointerMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    if (pointerRaf.current) cancelAnimationFrame(pointerRaf.current);
+    pointerRaf.current = requestAnimationFrame(() => {
+      setHeroPointer({ x, y });
+    });
+  };
+
+  const handleHeroPointerLeave = () => setHeroPointer({ x: 0, y: 0 });
+
+  const handlePlaceholderClick = (e, label) => {
+    e.preventDefault();
+    showToast(
+      `${label} — pasang tautan asli Credly / GitHub / demo di konfigurasi data.`,
+    );
+  };
+
+  
+
+  return (
+    <div
+      data-persona={persona}
+      className="mk-root relative min-h-screen transition-colors duration-500"
+      style={{
+        backgroundColor: "var(--bg-primary)",
+        color: "var(--text-primary)",
+      }}
+    >
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+        .mk-root[data-persona="moon"] {
+          --bg-primary: #08090D;
+          --bg-surface: #11131A;
+          --bg-band: rgba(17, 19, 26, 0.42);
+          --bg-nav: rgba(8, 9, 13, 0.84);
+          --text-primary: #D8DCE8;
+          --text-muted: #858B9B;
+          --accent-gold: #B99A61;
+          --border-moon: rgba(216, 220, 232, 0.12);
+          --bracket-color: rgba(185, 154, 97, 0.65);
+          --hero-fade: #08090D;
+        }
+
+        .mk-root[data-persona="mr"] {
+          --bg-primary: #F6F5F1;
+          --bg-surface: #FFFFFF;
+          --bg-band: rgba(255, 255, 255, 0.55);
+          --bg-nav: rgba(246, 245, 241, 0.88);
+          --text-primary: #14161A;
+          --text-muted: #525866;
+          --accent-gold: #9E7C3E;
+          --border-moon: rgba(20, 22, 26, 0.14);
+          --bracket-color: rgba(158, 124, 62, 0.65);
+          --hero-fade: #F6F5F1;
+        }
+
+        .mk-root[data-persona="fufufafa"] {
+          --bg-primary: #0B0A0C;
+          --bg-surface: #151218;
+          --bg-band: rgba(21, 18, 24, 0.5);
+          --bg-nav: rgba(11, 10, 12, 0.88);
+          --text-primary: #F1EEF5;
+          --text-muted: #9A92A6;
+          --accent-gold: #E05263;
+          --border-moon: rgba(241, 238, 245, 0.14);
+          --bracket-color: rgba(224, 82, 99, 0.65);
+          --hero-fade: #0B0A0C;
+        }
+
+        html {
+          scroll-behavior: auto;
+          overflow-x: clip;
+        }
+        body {
+          font-family: 'Inter', system-ui, -apple-system, sans-serif;
+          overflow-x: clip;
+          margin: 0;
+        }
+        .font-display {
+          font-family: 'Cinzel', Georgia, serif;
+        }
+        .tracking-editorial {
+          letter-spacing: 0.22em;
+        }
+        .tracking-wideTitle {
+          letter-spacing: 0.08em;
+        }
+        .mk-orbit-1, .mk-orbit-2, .mk-orbit-3, .mk-relic-spin {
+          will-change: transform;
+          backface-visibility: hidden;
+        }
+        .mk-project-card, .mk-cert-card, .mk-skill-card {
+          contain: layout paint;
+          transform: translateZ(0);
+        }
+        .film-grain {
+          will-change: transform;
+          transform: translateZ(0);
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+          background-size: 200px 200px;
+        }
+        .mk-ease { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+        @keyframes mkFadeUp {
+          from { opacity: 0; transform: translateY(22px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes mkBob {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(5px); }
+        }
+        .hero-enter-1 { animation: mkFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+        .hero-enter-2 { animation: mkFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+        .hero-enter-3 { animation: mkFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+        .hero-enter-4 { animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both; }
+        .hero-enter-5 { animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
+        .hero-enter-6 { animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both; }
+        .mk-bob { animation: mkBob 2.2s ease-in-out infinite; }
+
+        .reveal {
+          opacity: 0;
+          transform: translate3d(0, 22px, 0);
+          will-change: opacity, transform;
+          transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+          opacity: 1;
+          transform: translate3d(0, 0, 0);
+          will-change: auto;
+        }
+
+        .mk-skill-card:hover { background-color: var(--bg-surface) !important; }
+        .mk-skill-card:hover .mk-skill-bar { transform: scaleX(1) !important; }
+        .mk-skill-card:hover .mk-skill-icon { color: var(--accent-gold) !important; }
+        .mk-project-card:hover,
+        .mk-cert-card:hover { border-color: var(--accent-gold) !important; }
+        .mk-project-card:hover .mk-project-art { transform: scale(1.04); }
+        .mk-project-card:hover .mk-card-title,
+        .mk-cert-card:hover .mk-card-title { color: var(--accent-gold) !important; }
+
+        @keyframes mkOrbit1 {
+          0% { transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg); }
+          100% { transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg); }
+        }
+        @keyframes mkOrbit2 {
+          0% { transform: rotateX(-52deg) rotateY(32deg) rotateZ(360deg); }
+          100% { transform: rotateX(-52deg) rotateY(32deg) rotateZ(0deg); }
+        }
+        @keyframes mkOrbit3 {
+          0% { transform: rotateX(28deg) rotateY(-64deg) rotateZ(0deg); }
+          100% { transform: rotateX(28deg) rotateY(-64deg) rotateZ(360deg); }
+        }
+        @keyframes mkRelicSpin {
+          0% { transform: rotateY(0deg) scale(1); }
+          50% { transform: rotateY(180deg) scale(1.06); }
+          100% { transform: rotateY(360deg) scale(1); }
+        }
+        @keyframes mkEclipseVeil {
+          0% { opacity: 0; transform: scale(0.92); }
+          35% { opacity: 1; transform: scale(1); }
+          100% { opacity: 0; transform: scale(1.06); }
+        }
+        @keyframes mkEclipsePrism {
+          0% { opacity: 0; transform: rotateY(-180deg) scale(0.45); }
+          40% { opacity: 1; transform: rotateY(0deg) scale(1.08); }
+          100% { opacity: 0; transform: rotateY(180deg) scale(0.75); }
+        }
+        @keyframes mkModal3D {
+          0% { opacity: 0; transform: perspective(1200px) rotateX(10deg) translateY(20px) scale(0.96); }
+          100% { opacity: 1; transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1); }
+        }
+
+        .mk-orbit-1 { animation: mkOrbit1 22s linear infinite; }
+        .mk-orbit-2 { animation: mkOrbit2 28s linear infinite; }
+        .mk-orbit-3 { animation: mkOrbit3 18s linear infinite; }
+        .mk-relic-spin { animation: mkRelicSpin 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1; }
+        .mk-eclipse-veil { animation: mkEclipseVeil 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .mk-eclipse-prism { animation: mkEclipsePrism 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .mk-modal-enter { animation: mkModal3D 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes mkBootBar {
+          0% { transform: scaleX(0); }
+          100% { transform: scaleX(1); }
+        }
+        @keyframes mkBootSlide {
+          0% { opacity: 0; transform: translate3d(18px, 0, 0); }
+          16% { opacity: 1; transform: translate3d(0, 0, 0); }
+          84% { opacity: 1; transform: translate3d(0, 0, 0); }
+          100% { opacity: 0; transform: translate3d(-18px, 0, 0); }
+        }
+        .mk-boot-bar {
+          transform-origin: left;
+          animation: mkBootBar 2.95s linear forwards;
+        }
+        .mk-boot-slide {
+          will-change: transform, opacity;
+          animation: mkBootSlide 1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        :focus-visible {
+          outline: 1px solid var(--accent-gold);
+          outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          html { scroll-behavior: auto; }
+          .hero-enter-1, .hero-enter-2, .hero-enter-3, .hero-enter-4, .hero-enter-5, .hero-enter-6, .mk-bob,
+          .mk-orbit-1, .mk-orbit-2, .mk-orbit-3, .mk-relic-spin, .mk-eclipse-veil, .mk-eclipse-prism, .mk-modal-enter {
+            animation: none !important; opacity: 1 !important; transform: none !important;
+          }
+          .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
+      `}</style>
+
+      <div
+        aria-hidden="true"
+        className="film-grain pointer-events-none fixed inset-0 z-0"
+        style={{ opacity: isLight ? 0.025 : 0.035 }}
+      />
+
+      <StarfieldParticles isLight={isLight} />
+      <EclipseTransitionVeil
+        active={isTransitioning}
+        targetPersona={transitionTarget}
+      />
+
+      {bootLoading && (
+        <div
+          id="mk-boot-curtain"
+          aria-hidden="true"
+          className="fixed inset-0 z-[160] flex flex-col items-center justify-center px-6 transition-all duration-500"
+          style={{
+            backgroundColor: "var(--bg-primary)",
+            opacity: bootClosing ? 0 : 1,
+            transform: bootClosing
+              ? "translate3d(0, -18px, 0) scale(1.02)"
+              : "translate3d(0, 0, 0) scale(1)",
+            pointerEvents: "none",
+            willChange: "transform, opacity",
+          }}
+        >
+          {(() => {
+            const frames = [
+              { src: "/profile/moonight.jpg", label: "MOON KNIGHT" },
+              { src: "/images/Ksatria%20Bulan.jpg", label: "MR. KNIGHT" },
+              { src: "/profile/kucing%20(2).jpg", label: "FUFUFAFA" },
+            ];
+            const active = frames[bootFrame % frames.length];
+            return (
+              <div key={bootFrame} className="mk-boot-slide flex flex-col items-center gap-4">
+                <div
+                  className="h-28 w-28 overflow-hidden rounded-full border p-1 sm:h-32 sm:w-32"
+                  style={{
+                    borderColor: "var(--accent-gold)",
+                    boxShadow: "0 0 44px rgba(185, 154, 97, 0.28)",
+                  }}
+                >
+                  <img
+                    src={active.src}
+                    alt={active.label}
+                    className="h-full w-full rounded-full object-cover object-center transition-opacity duration-300"
+                  />
+                </div>
+                <p
+                  className="font-display text-xs uppercase tracking-[0.34em]"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {active.label}
+                </p>
+              </div>
+            );
+          })()}
+          <div
+            className="mt-7 h-px w-44 overflow-hidden"
+            style={{ backgroundColor: "var(--border-moon)" }}
+          >
+            <div
+              className="mk-boot-bar h-full w-full"
+              style={{ backgroundColor: "var(--accent-gold)" }}
+            />
+          </div>
+        </div>
+      )}
+
+      {toast && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 z-[150] w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 whitespace-normal border px-4 py-3 text-center text-[10px] uppercase tracking-[0.12em] shadow-2xl sm:whitespace-nowrap sm:px-5 sm:text-[11px] sm:tracking-[0.14em]"
+          style={{
+            backgroundColor: "var(--bg-surface)",
+            borderColor: "var(--accent-gold)",
+            color: "var(--text-primary)",
+          }}
+        >
+          {toast}
+        </div>
+      )}
+
+      <CertificateModal
+        previewRef={modalCertPreviewRef}
+        cert={selectedCert}
+        isLight={isLight}
+        onTutup={() => setSelectedCert(null)}
+        onVerify={(cert) =>
+          showToast(
+            `Verify ${cert.shortPenerbit} (${cert.credentialId}) — tambahkan tautan Credly/AWS asli di sini.`,
+          )
+        }
+      />
+
+      <header
+        className="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+        style={{
+          backgroundColor: scrolled ? "var(--bg-nav)" : "transparent",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+          borderBottom: scrolled
+            ? "1px solid var(--border-moon)"
+            : "1px solid transparent",
+        }}
+      >
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-10"
+        >
+          <a
+            href="#home"
+            className="group flex items-center gap-2.5 transition-colors hover:text-[var(--accent-gold)]"
+          >
+            <MoonLogo
+              isLight={isLight}
+              persona={persona}
+              className="mk-ease h-8 w-8 sm:h-9 sm:w-9 transition-transform duration-500 group-hover:-rotate-12"
+            />
+            <span className="font-display text-sm font-semibold uppercase tracking-editorial">
+              {SITE.brandName}
+            </span>
+          </a>
+
+          <ul className="hidden items-center gap-6 lg:flex">
+            {NAV_LINKS.map((item) => {
+              const isActive = activeHref === item.href;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="relative py-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--text-primary)]"
+                    style={{
+                      color: isActive
+                        ? "var(--text-primary)"
+                        : "var(--text-muted)",
+                    }}
+                  >
+                    {item.label}
+                    <span
+                      className="mk-ease absolute inset-x-0 -bottom-0.5 h-px origin-left transition-transform duration-300"
+                      style={{
+                        backgroundColor: "var(--accent-gold)",
+                        transform: isActive ? "scaleX(1)" : "scaleX(0)",
+                      }}
+                    />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleBgm}
+              aria-label={
+                bgmPlaying ? "Mute Moon Knight theme" : "Play Moon Knight theme"
+              }
+              className="flex h-9 w-9 items-center justify-center border transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+              style={{
+                backgroundColor: isLight ? "#FFFFFF" : "rgba(17,19,26,0.85)",
+                borderColor: bgmPlaying
+                  ? "var(--accent-gold)"
+                  : "var(--border-moon)",
+                color: bgmPlaying
+                  ? "var(--accent-gold)"
+                  : "var(--text-primary)",
+              }}
+            >
+              {bgmPlaying ? (
+                <Volume2 className="h-3.5 w-3.5" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={togglePersona}
+              aria-label={`Switch persona from ${isLight ? "Mr. Knight" : isFufufafa ? "Fufufafa" : "Moon Knight"}`}
+              className="flex items-center justify-center gap-2 border px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] sm:w-[150px]"
+              style={{
+                backgroundColor: isLight ? "#FFFFFF" : "rgba(17,19,26,0.85)",
+                borderColor: "var(--border-moon)",
+                color: "var(--text-primary)",
+              }}
+            >
+              {isLight ? (
+                <Sun
+                  className="h-3.5 w-3.5"
+                  style={{ color: "var(--accent-gold)" }}
+                />
+              ) : isFufufafa ? (
+                <Terminal
+                  className="h-3.5 w-3.5"
+                  style={{ color: "var(--accent-gold)" }}
+                />
+              ) : (
+                <Moon
+                  className="h-3.5 w-3.5"
+                  style={{ color: "var(--accent-gold)" }}
+                />
+              )}
+              <span className="hidden sm:inline">
+                {isLight
+                  ? "MR. KNIGHT"
+                  : isFufufafa
+                    ? "FUFUFAFA"
+                    : "MOON KNIGHT"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Tutup menu" : "Open menu"}
+              className="flex h-10 w-10 items-center justify-center border transition-colors hover:border-[var(--accent-gold)] lg:hidden"
+              style={{
+                borderColor: "var(--border-moon)",
+                color: "var(--text-primary)",
+              }}
+            >
+              {menuOpen ? (
+                <X className="h-4 w-4" />
+              ) : (
+                <Menu className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </nav>
+
+        {menuOpen && (
+          <div
+            id="mobile-menu"
+            className="border-b px-6 pb-6 pt-2 lg:hidden"
+            style={{
+              backgroundColor: "var(--bg-nav)",
+              borderColor: "var(--border-moon)",
+              backdropFilter: "blur(16px)",
+            }}
+          >
+            <ul
+              className="divide-y"
+              style={{ borderColor: "var(--border-moon)" }}
+            >
+              {NAV_LINKS.map((item, idx) => (
+                <li
+                  key={item.href}
+                  style={{ borderColor: "var(--border-moon)" }}
+                >
+                  <a
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center justify-between py-3.5 font-display text-sm uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)]"
+                  >
+                    <span>{item.label}</span>
+                    <span
+                      className="font-sans text-[10px]"
+                      style={{ color: "var(--accent-gold)" }}
+                    >
+                      0{idx + 1}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </header>
+
+      <main className="relative z-20">
+        <section
+          id="home"
+          onMouseMove={handleHeroPointerMove}
+          onMouseLeave={handleHeroPointerLeave}
+          className="relative flex min-h-screen items-center overflow-hidden pt-20"
+        >
+          <div
+            aria-hidden="true"
+            ref={heroGlowRef}
+            className="pointer-events-none absolute right-[8%] top-[12%] h-[520px] w-[520px] rounded-full blur-2xl"
+            style={{
+              background: isLight
+                ? "radial-gradient(circle, rgba(159,126,65,0.12) 0%, rgba(246,245,241,0) 70%)"
+                : "radial-gradient(circle, rgba(216,220,232,0.14) 0%, rgba(17,19,26,0.08) 42%, rgba(8,9,13,0) 72%)",
+            }}
+          />
+
+          <div
+            className="relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 px-6 py-16 md:px-10 lg:grid-cols-12"
+            ref={heroTextRef}
+            style={{ willChange: "transform", transform: "translate3d(0, 0, 0)" }}
+          >
+            <div className="max-w-2xl lg:col-span-7">
+              <div className="hero-enter-1 mb-6 flex items-center gap-4">
+                <span
+                  className="h-px w-10"
+                  style={{ backgroundColor: "var(--accent-gold)" }}
+                  aria-hidden="true"
+                />
+                <p
+                  className="text-[11px] font-medium uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  {SITE.heroEyebrow}
+                </p>
+              </div>
+
+              <h1 className="font-display text-4xl font-semibold leading-[1.06] tracking-wideTitle sm:text-5xl md:text-6xl lg:text-[62px]">
+                <span className="hero-enter-2 block">
+                  {SITE.heroHeadingLines[0]}
+                </span>
+                <span className="hero-enter-3 block">
+                  {SITE.heroHeadingLines[1]}
+                </span>
+              </h1>
+
+              <p
+                className="hero-enter-4 mt-6 text-xs uppercase tracking-[0.2em] sm:text-[13px]"
+                style={{ color: "var(--text-primary)", opacity: 0.88 }}
+              >
+                {SITE.roleSubtitle}
+              </p>
+
+              <p
+                className="hero-enter-5 mt-5 max-w-lg text-sm leading-7 sm:text-[15px]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                {SITE.heroDescription}
+              </p>
+
+              <div className="hero-enter-6 mt-9 flex flex-wrap items-center gap-4">
+                <a
+                  href="#projects"
+                  className="group inline-flex items-center gap-3 border px-7 py-3.5 text-[11px] font-medium uppercase tracking-editorial transition-colors duration-300"
+                  style={{
+                    backgroundColor: "var(--text-primary)",
+                    borderColor: "var(--text-primary)",
+                    color: "var(--bg-primary)",
+                  }}
+                >
+                  <span>Lihat Karyaku</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+                <a
+                  href="#certs"
+                  className="inline-flex items-center gap-3 border bg-transparent px-7 py-3.5 text-[11px] font-medium uppercase tracking-editorial transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+                  style={{
+                    borderColor: "var(--border-moon)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <span>Lihat Sertifikat</span>
+                </a>
+              </div>
+            </div>
+
+            <div ref={heroRelicRef} className="flex items-center justify-center lg:col-span-5" style={{ willChange: "transform" }}>
+              <HeroRelic3D
+                isLight={isLight}
+                persona={persona}
+                spinKey={spinKey}
+                pointer={heroPointer}
+              />
+            </div>
+          </div>
+
+          <a
+            href="#about"
+            aria-label="Scroll to About"
+            className="absolute bottom-7 left-1/2 z-20 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)] md:flex"
+            style={{ color: "var(--text-muted)" }}
+          >
+            <span>Scroll</span>
+            <span className="mk-bob">
+              <ArrowDown className="h-3.5 w-3.5" />
+            </span>
+          </a>
+        </section>
+
+        <section
+          id="about"
+          className="relative border-y py-24 md:py-32"
+          style={{
+            backgroundColor: "var(--bg-band)",
+            borderColor: "var(--border-moon)",
+          }}
+        >
+          <div
+            ref={aboutRef}
+            className={`reveal mx-auto max-w-7xl px-6 md:px-10 ${aboutVisible ? "is-visible" : ""}`}
+          >
+            <div className="mb-14 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  {ABOUT.eyebrow}
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
+                  {ABOUT.heading}
+                </h2>
+              </div>
+              <p
+                className="text-xs uppercase tracking-[0.18em] md:text-right"
+                style={{ color: "var(--text-muted)" }}
+              >
+                {SITE.fullName} ({SITE.nickname})
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-5">
+                <Tilt3D maxTilt={6} glare className="border p-3">
+                  <div
+                    className="relative"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: "var(--border-moon)",
+                    }}
+                  >
+                    <CornerBrackets />
+                    <div className="relative aspect-[4/5] w-full overflow-hidden">
+                      <img
+                        src={
+                          isLight
+                            ? "/images/Ksatria%20Bulan.jpg"
+                            : isFufufafa
+                              ? "/profile/kucing%20(2).jpg"
+                              : "/profile/moonight.jpg"
+                        }
+                        alt={
+                          isLight
+                            ? "Mr. Knight Portrait"
+                            : isFufufafa
+                              ? "Fufufafa Portrait"
+                              : "Moon Knight Portrait"
+                        }
+                        className="h-full w-full object-cover object-center transition-all duration-500"
+                      />
+                    </div>
+                    <div
+                      className="mt-3 flex items-center justify-between px-1 pb-1 text-[10px] uppercase tracking-editorial"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      <span>ARCHIVE // 01</span>
+                      <span style={{ color: "var(--accent-gold)" }}>
+                        {isLight
+                          ? "MR. KNIGHT"
+                          : isFufufafa
+                            ? "FUFUFAFA"
+                            : "MOON KNIGHT"}
+                      </span>
+                    </div>
+                  </div>
+                </Tilt3D>
+              </div>
+
+              <div className="flex flex-col lg:col-span-7 lg:pt-3">
+                <p className="font-display text-xl leading-relaxed sm:text-2xl">
+                  {ABOUT.intro}
+                </p>
+
+                <HorusDivider isLight={isLight} className="my-8" />
+
+                <div
+                  className="space-y-4 text-sm leading-7 sm:text-[15px]"
+                  style={{ color: "var(--text-muted)" }}
+                >
+                  <p>{ABOUT.journey}</p>
+                  <p>{ABOUT.focus}</p>
+                </div>
+
+                <blockquote
+                  className="mt-9 border-l-2 pl-6"
+                  style={{ borderColor: "var(--accent-gold)" }}
+                >
+                  <p
+                    className="text-[11px] uppercase tracking-editorial"
+                    style={{ color: "var(--accent-gold)" }}
+                  >
+                    Filosofi Pribadi
+                  </p>
+                  <p className="mt-2 font-display text-lg leading-relaxed">
+                    &ldquo;{ABOUT.philosophy}&rdquo;
+                  </p>
+                </blockquote>
+
+                <div
+                  className="mt-10 divide-y border-y"
+                  style={{ borderColor: "var(--border-moon)" }}
+                >
+                  {ABOUT.pillars.map((pillar) => (
+                    <div
+                      key={pillar.index}
+                      className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
+                      style={{ borderColor: "var(--border-moon)" }}
+                    >
+                      <span
+                        className="font-display text-xs tracking-editorial sm:col-span-2"
+                        style={{ color: "var(--accent-gold)" }}
+                      >
+                        {pillar.index}
+                      </span>
+                      <span className="text-xs font-medium uppercase tracking-editorial sm:col-span-3">
+                        {pillar.label}
+                      </span>
+                      <span
+                        className="text-sm sm:col-span-7"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        {pillar.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="certs"
+          className="relative border-b py-24 md:py-32"
+          style={{ borderColor: "var(--border-moon)" }}
+        >
+          <div
+            ref={certsRef}
+            className={`reveal mx-auto max-w-7xl px-6 md:px-10 ${certsVisible ? "is-visible" : ""}`}
+          >
+            <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  PEMBELAJARAN TERVERIFIKASI // 02
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
+                  SERTIFIKAT &amp; KREDENSIAL
+                </h2>
+              </div>
+              <p
+                className="max-w-sm text-sm leading-6 md:text-right"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Klik kartu sertifikat mana saja untuk membuka pratinjau dokumen aslinya.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {CERTIFICATIONS.map((cert) => (
+                <Tilt3D key={cert.id} maxTilt={5} glare>
+                  <button
+                    type="button"
+                    onClick={() => openCertShared(cert)}
+                    className="mk-cert-card group relative flex h-full w-full flex-col justify-between border p-7 text-left transition-colors duration-300"
+                    style={{
+                      backgroundColor: "var(--bg-surface)",
+                      borderColor: cert.featured
+                        ? "var(--accent-gold)"
+                        : "var(--border-moon)",
+                    }}
+                  >
+                    <CornerBrackets accent={cert.featured} />
+
+                    <div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span
+                          className="inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-editorial"
+                          style={{ color: "var(--accent-gold)" }}
+                        >
+                          <CrestIcon type={cert.crest} className="h-4 w-4" />
+                          <span>{cert.shortPenerbit}</span>
+                        </span>
+                        <span
+                          className="border px-2.5 py-1 text-[10px] uppercase tracking-[0.16em]"
+                          style={{
+                            borderColor: cert.featured
+                              ? "var(--accent-gold)"
+                              : "var(--border-moon)",
+                            color: cert.featured
+                              ? "var(--accent-gold)"
+                              : "var(--text-muted)",
+                          }}
+                        >
+                          {cert.status}
+                        </span>
+                      </div>
+
+                      <h3 className="mk-card-title mt-6 font-display text-xl font-medium tracking-wide transition-colors sm:text-2xl">
+                        {cert.title}
+                      </h3>
+                      <p
+                        className="mt-2 text-xs uppercase tracking-[0.16em]"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        {cert.issuer} · {cert.type}
+                      </p>
+                    </div>
+
+                    <div
+                      className="mt-7 flex items-center justify-between border-t pt-4"
+                      style={{ borderColor: "var(--border-moon)" }}
+                    >
+                      <span className="text-[11px] uppercase tracking-editorial transition-colors group-hover:text-[var(--accent-gold)]">
+                        Lihat Detail
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-gold)]" />
+                    </div>
+                  </button>
+                </Tilt3D>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="skills"
+          className="relative border-b py-24 md:py-32"
+          style={{
+            backgroundColor: "var(--bg-band)",
+            borderColor: "var(--border-moon)",
+          }}
+        >
+          <div
+            ref={skillsRef}
+            className={`reveal mx-auto max-w-7xl px-6 md:px-10 ${skillsVisible ? "is-visible" : ""}`}
+          >
+            <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  SENJATA MALAM // 03
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
+                  KEAHLIAN & TOOLS
+                </h2>
+              </div>
+              <p
+                className="max-w-sm text-sm leading-6 md:text-right"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Teknologi yang kupakai sehari-hari di server Linux, dasar cloud, jaringan, dan lab keamanan.
+              </p>
+            </div>
+
+            <div
+              className="grid grid-cols-1 gap-px border sm:grid-cols-2 lg:grid-cols-4"
+              style={{
+                borderColor: "var(--border-moon)",
+                backgroundColor: "var(--border-moon)",
+              }}
+            >
+              {SKILLS.map((skill) => (
+                <article
+                  key={skill.name}
+                  className="mk-skill-card relative flex flex-col justify-between p-7 transition-colors duration-300"
+                  style={{ backgroundColor: "var(--bg-primary)" }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mk-skill-bar mk-ease absolute inset-x-0 top-0 h-px origin-left transition-transform duration-500"
+                    style={{
+                      backgroundColor: "var(--accent-gold)",
+                      transform: "scaleX(0)",
+                    }}
+                  />
+
+                  <div>
+                    <div className="flex items-start justify-between">
+                      <span
+                        className="text-[10px] tracking-editorial"
+                        style={{ color: "var(--text-muted)" }}
+                      >
+                        {skill.index}
+                      </span>
+                      <span
+                        className="mk-skill-icon transition-colors duration-300"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        <CrestIcon type={skill.icon} />
+                      </span>
+                    </div>
+
+                    <h3 className="mt-7 font-display text-lg font-medium tracking-wide">
+                      {skill.name}
+                    </h3>
+                    <p
+                      className="mt-1 text-[10px] uppercase tracking-editorial"
+                      style={{ color: "var(--accent-gold)" }}
+                    >
+                      {skill.discipline}
+                    </p>
+
+                    <ul className="mt-5 flex flex-wrap gap-1.5">
+                      {skill.items.map((item) => (
+                        <li
+                          key={item}
+                          className="border px-2 py-0.5 text-[10px] tracking-wide"
+                          style={{
+                            borderColor: "var(--border-moon)",
+                            color: "var(--text-primary)",
+                          }}
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <p
+                    className="mt-6 text-xs leading-6"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    {skill.note}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="projects"
+          className="relative border-b py-24 md:py-32"
+          style={{ borderColor: "var(--border-moon)" }}
+        >
+          <div
+            ref={projectsRef}
+            className={`reveal mx-auto max-w-7xl px-6 md:px-10 ${projectsVisible ? "is-visible" : ""}`}
+          >
+            <div className="mb-14 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p
+                  className="text-[11px] uppercase tracking-editorial"
+                  style={{ color: "var(--accent-gold)" }}
+                >
+                  BERKAS PILIHAN // 04
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-medium tracking-wideTitle sm:text-4xl md:text-5xl">
+                  PROYEK SELESAI
+                </h2>
+              </div>
+              <p
+                className="max-w-sm text-sm leading-6 md:text-right"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Kumpulan proyek rekayasa, skrip otomatisasi, dan dokumentasi lab keamanan siber.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              {PROJECTS.map((project, idx) => {
+                const isFullWidth = project.featured;
+                const colSpan = isFullWidth
+                  ? "lg:col-span-12"
+                  : "lg:col-span-6";
+                const reverseOrder = idx === PROJECTS.length - 1 && isFullWidth;
+
+                const metaLinks = (
+                  <div
+                    className="mt-7 flex flex-wrap items-center gap-6 border-t pt-5"
+                    style={{ borderColor: "var(--border-moon)" }}
+                  >
+                    <a
+                      href={project.liveUrl}
+                      onClick={(e) =>
+                        handlePlaceholderClick(e, `${project.title} Demo Langsung`)
+                      }
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--accent-gold)]"
+                    >
+                      <span>Demo Langsung</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={project.githubUrl}
+                      onClick={(e) =>
+                        handlePlaceholderClick(
+                          e,
+                          `${project.title} Kode Sumber`,
+                        )
+                      }
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-editorial transition-colors hover:text-[var(--text-primary)]"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      <GithubIcon className="h-3.5 w-3.5" />
+                      <span>Kode Sumber</span>
+                    </a>
+                  </div>
+                );
+
+                return (
+                  <div key={project.id} className={colSpan}>
+                    <Tilt3D maxTilt={4} glare className="h-full">
+                      <article
+                        className="mk-project-card relative h-full border p-4 transition-colors duration-300 sm:p-5"
+                        style={{
+                          backgroundColor: "var(--bg-surface)",
+                          borderColor: "var(--border-moon)",
+                        }}
+                      >
+                        <CornerBrackets />
+
+                        {isFullWidth ? (
+                          <div className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+                            <div
+                              className={`relative aspect-[16/10] w-full overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[320px] ${reverseOrder ? "lg:order-2" : ""}`}
+                            >
+                              <div className="mk-project-art mk-ease h-full w-full transition-transform duration-700">
+                                {project.image ? (
+                                  <img
+                                    src={project.image}
+                                    alt={project.title}
+                                    className="h-full w-full object-cover object-center"
+                                  />
+                                ) : (
+                                  <ProjectMotif
+                                    motif={project.motif}
+                                    code={project.code}
+                                    isLight={isLight}
+                                  />
+                                )}
+                              </div>
+                            </div>
+                            <div
+                              className={`flex flex-col justify-between py-2 lg:col-span-5 lg:px-4 ${reverseOrder ? "lg:order-1" : ""}`}
+                            >
+                              <div>
+                                <div
+                                  className="flex items-center justify-between text-[10px] uppercase tracking-editorial"
+                                  style={{ color: "var(--text-muted)" }}
+                                >
+                                  <span style={{ color: "var(--accent-gold)" }}>
+                                    {project.code}
+                                  </span>
+                                  <span>{project.year}</span>
+                                </div>
+                                <p
+                                  className="mt-4 text-[11px] uppercase tracking-editorial"
+                                  style={{ color: "var(--text-muted)" }}
+                                >
+                                  {project.category}
+                                </p>
+                                <h3 className="mk-card-title mt-2 font-display text-2xl font-medium tracking-wide transition-colors sm:text-3xl">
+                                  {project.title}
+                                </h3>
+                                <p
+                                  className="mt-4 text-sm leading-7"
+                                  style={{ color: "var(--text-muted)" }}
+                                >
+                                  {project.description}
+                                </p>
+                              </div>
+                              <div>
+                                <ul className="mt-6 flex flex-wrap gap-2">
+                                  {project.tech.map((t) => (
+                                    <li
+                                      key={t}
+                                      className="border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em]"
+                                      style={{
+                                        borderColor: "var(--border-moon)",
+                                      }}
+                                    >
+                                      {t}
+                                    </li>
+                                  ))}
+                                </ul>
+                                {metaLinks}
+                              </div>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex h-full flex-col justify-between">
+                            <div>
+                              <div className="relative aspect-[16/10] w-full overflow-hidden">
+                                <div className="mk-project-art mk-ease h-full w-full transition-transform duration-700">
+                                  {project.image ? (
+                                    <img
+                                      src={project.image}
+                                      alt={project.title}
+                                      className="h-full w-full object-cover object-center"
+                                    />
+                                  ) : (
+                                    <ProjectMotif
+                                      motif={project.motif}
+                                      code={project.code}
+                                      isLight={isLight}
+                                    />
+                                  )}
+                                </div>
+                              </div>
+                              <div
+                                className="mt-6 flex items-center justify-between text-[10px] uppercase tracking-editorial"
+                                style={{ color: "var(--text-muted)" }}
+                              >
+                                <span style={{ color: "var(--accent-gold)" }}>
+                                  {project.code}
+                                </span>
+                                <span>{project.year}</span>
+                              </div>
+                              <p
+                                className="mt-3 text-[11px] uppercase tracking-editorial"
+                                style={{ color: "var(--text-muted)" }}
+                              >
+                                {project.category}
+                              </p>
+                              <h3 className="mk-card-title mt-2 font-display text-xl font-medium tracking-wide transition-colors sm:text-2xl">
+                                {project.title}
+                              </h3>
+                              <p
+                                className="mt-3 text-sm leading-7"
+                                style={{ color: "var(--text-muted)" }}
+                              >
+                                {project.description}
+                              </p>
+                            </div>
+                            <div>
+                              <ul className="mt-5 flex flex-wrap gap-2">
+                                {project.tech.map((t) => (
+                                  <li
+                                    key={t}
+                                    className="border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em]"
+                                    style={{
+                                      borderColor: "var(--border-moon)",
+                                    }}
+                                  >
+                                    {t}
+                                  </li>
+                                ))}
+                              </ul>
+                              {metaLinks}
+                            </div>
+                          </div>
+                        )}
+                      </article>
+                    </Tilt3D>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="relative py-24 md:py-32">
+          <div
+            ref={contactRef}
+            className={`reveal relative z-10 mx-auto max-w-5xl px-6 md:px-10 ${contactVisible ? "is-visible" : ""}`}
+          >
+            <div className="text-center">
+              <p
+                className="text-[11px] uppercase tracking-editorial"
+                style={{ color: "var(--accent-gold)" }}
+              >
+                SALURAN TERBUKA // 05
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-wideTitle sm:text-5xl md:text-6xl">
+                MARI BERKOLABORASI.
+              </h2>
+              <p
+                className="mx-auto mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
+                style={{ color: "var(--text-muted)" }}
+              >
+                Terbuka untuk diskusi cloud engineering, lab jaringan, dan kolaborasi proyek perangkat lunak. Kirim pesan kapan pun siap membangun sesuatu.
+              </p>
+              <div className="mt-9">
+                <a
+                  href={`mailto:${SITE.email}`}
+                  onClick={(e) => handlePlaceholderClick(e, "Email Contact")}
+                  className="group inline-flex items-center gap-3 border px-8 py-4 text-[11px] font-medium uppercase tracking-editorial transition-colors duration-300"
+                  style={{
+                    backgroundColor: "var(--accent-gold)",
+                    borderColor: "var(--accent-gold)",
+                    color: isLight ? "#FFFFFF" : "#08090D",
+                  }}
+                >
+                  <span>Ayo Kerja Sama</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+            </div>
+
+            <HorusDivider isLight={isLight} className="my-14" />
+
+            <div
+              className="divide-y border-y"
+              style={{ borderColor: "var(--border-moon)" }}
+            >
+              {SOCIALS.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  onClick={(e) => handlePlaceholderClick(e, social.label)}
+                  className="group flex flex-col gap-2 py-5 transition-colors hover:bg-[var(--bg-surface)] sm:flex-row sm:items-center sm:justify-between sm:px-4"
+                  style={{ borderColor: "var(--border-moon)" }}
+                >
+                  <div className="flex items-center gap-4">
+                    <span style={{ color: "var(--accent-gold)" }}>
+                      {social.type === "github" && <GithubIcon />}
+                      {social.type === "linkedin" && <LinkedinIcon />}
+                      {social.type === "instagram" && <InstagramIcon />}
+                      {social.type === "email" && <Mail className="h-4 w-4" />}
+                    </span>
+                    <span className="font-display text-sm uppercase tracking-editorial">
+                      {social.label}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-3 pl-8 sm:pl-0">
+                    <span
+                      className="text-xs"
+                      style={{ color: "var(--text-muted)" }}
+                    >
+                      {social.handle}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent-gold)]" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer
+        className="border-t py-12"
+        style={{ borderColor: "var(--border-moon)" }}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row md:px-10">
+          <div className="flex flex-col items-center gap-2 md:items-start">
+            <div className="flex items-center gap-2.5">
+              <MoonLogo
+                isLight={isLight}
+                persona={persona}
+                className="h-5 w-5"
+              />
+              <span className="font-display text-xs font-semibold uppercase tracking-editorial">
+                {SITE.brandName}
+              </span>
+            </div>
+            <p
+              className="text-[10px] uppercase tracking-editorial"
+              style={{ color: "var(--accent-gold)" }}
+            >
+              {SITE.footerTagline}
+            </p>
+          </div>
+
+          <div
+            className="flex items-center gap-5"
+            style={{ color: "var(--text-muted)" }}
+          >
+            {SOCIALS.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                onClick={(e) => handlePlaceholderClick(e, social.label)}
+                aria-label={social.label}
+                className="transition-colors hover:text-[var(--accent-gold)]"
+              >
+                {social.type === "github" && <GithubIcon />}
+                {social.type === "linkedin" && <LinkedinIcon />}
+                {social.type === "instagram" && <InstagramIcon />}
+                {social.type === "email" && <Mail className="h-4 w-4" />}
+              </a>
+            ))}
+          </div>
+
+          <div
+            className="flex items-center gap-5 text-[10px] uppercase tracking-editorial"
+            style={{ color: "var(--text-muted)" }}
+          >
+            <span>&copy; 2026 {SITE.copyrightName}</span>
+            <a
+              href="#home"
+              aria-label="Back to top"
+              className="flex h-8 w-8 items-center justify-center border transition-colors hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)]"
+              style={{
+                borderColor: "var(--border-moon)",
+                color: "var(--text-primary)",
+              }}
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

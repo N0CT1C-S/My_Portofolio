@@ -1,0 +1,363 @@
+/* ==========================================================================
+MOON KNIGHT / MR. KNIGHT PORTFOLIO — APP STYLESHEET
+========================================================================== */
+
+/* Persona Theme Tokens */
+.mk-root[data-persona="moon"] {
+  --bg-primary: #08090d;
+  --bg-surface: #11131a;
+  --bg-band: rgba(17, 19, 26, 0.42);
+  --bg-nav: rgba(8, 9, 13, 0.84);
+  --text-primary: #d8dce8;
+  --text-muted: #858b9b;
+  --accent-gold: #b99a61;
+  --border-moon: rgba(216, 220, 232, 0.12);
+  --bracket-color: rgba(185, 154, 97, 0.65);
+  --hero-fade: #08090d;
+}
+
+.mk-root[data-persona="mr"] {
+  --bg-primary: #f6f5f1;
+  --bg-surface: #ffffff;
+  --bg-band: rgba(255, 255, 255, 0.55);
+  --bg-nav: rgba(246, 245, 241, 0.88);
+  --text-primary: #14161a;
+  --text-muted: #525866;
+  --accent-gold: #9e7c3e;
+  --border-moon: rgba(20, 22, 26, 0.14);
+  --bracket-color: rgba(158, 124, 62, 0.65);
+  --hero-fade: #f6f5f1;
+}
+
+/* Typography & Editorial Utilities */
+.font-display {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.tracking-editorial {
+  letter-spacing: 0.22em;
+}
+
+.tracking-wideTitle {
+  letter-spacing: 0.08em;
+}
+
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+.mk-ease {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hero & Scroll Reveal Animations */
+@keyframes mkFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mkBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.hero-enter-1 {
+  animation: mkFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.hero-enter-2 {
+  animation: mkFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.hero-enter-3 {
+  animation: mkFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.hero-enter-4 {
+  animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+.hero-enter-5 {
+  animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both;
+}
+.hero-enter-6 {
+  animation: mkFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both;
+}
+.mk-bob {
+  animation: mkBob 2.2s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Hover States */
+.mk-skill-card:hover {
+  background-color: var(--bg-surface) !important;
+}
+
+.mk-skill-card:hover .mk-skill-bar {
+  transform: scaleX(1) !important;
+}
+
+.mk-skill-card:hover .mk-skill-icon {
+  color: var(--accent-gold) !important;
+}
+
+.mk-project-card:hover,
+.mk-cert-card:hover {
+  border-color: var(--accent-gold) !important;
+}
+
+.mk-project-card:hover .mk-project-art {
+  transform: scale(1.04);
+}
+
+.mk-project-card:hover .mk-card-title,
+.mk-cert-card:hover .mk-card-title {
+  color: var(--accent-gold) !important;
+}
+
+/* 3D Relic Orbits, Eclipse Transition & Modal */
+@keyframes mkOrbit1 {
+  0% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes mkOrbit2 {
+  0% {
+    transform: rotateX(-52deg) rotateY(32deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(-52deg) rotateY(32deg) rotateZ(0deg);
+  }
+}
+
+@keyframes mkOrbit3 {
+  0% {
+    transform: rotateX(28deg) rotateY(-64deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(28deg) rotateY(-64deg) rotateZ(360deg);
+  }
+}
+
+@keyframes mkRelicSpin {
+  0% {
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(180deg) scale(1.06);
+  }
+  100% {
+    transform: rotateY(360deg) scale(1);
+  }
+}
+
+@keyframes mkEclipseVeil {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes mkEclipsePrism {
+  0% {
+    opacity: 0;
+    transform: rotateY(-180deg) scale(0.45);
+  }
+  40% {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(180deg) scale(0.75);
+  }
+}
+
+@keyframes mkModal3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(10deg) translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+
+.mk-orbit-1 {
+  animation: mkOrbit1 22s linear infinite;
+}
+.mk-orbit-2 {
+  animation: mkOrbit2 28s linear infinite;
+}
+.mk-orbit-3 {
+  animation: mkOrbit3 18s linear infinite;
+}
+.mk-relic-spin {
+  animation: mkRelicSpin 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+.mk-eclipse-veil {
+  animation: mkEclipseVeil 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mk-eclipse-prism {
+  animation: mkEclipsePrism 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.mk-modal-enter {
+  animation: mkModal3D 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Background Video & Fallback Wallpaper */
+html {
+  background-color: #0a0a0a;
+}
+
+body {
+  background-color: transparent;
+  color: #ffffff;
+  overflow-x: hidden;
+  position: relative;
+  isolation: isolate;
+}
+
+.site-background-video {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  pointer-events: none;
+  background: #0a0a0a;
+  filter: brightness(1.04) saturate(1.05) contrast(1.04);
+}
+
+.video-fallback-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 18% 25%,
+      rgba(34, 211, 238, 0.16),
+      transparent 27%
+    ),
+    radial-gradient(
+      circle at 82% 70%,
+      rgba(255, 255, 255, 0.14),
+      transparent 24%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(135deg, #04070d, #0a1523 48%, #07030b);
+  background-size:
+    auto,
+    auto,
+    56px 56px,
+    56px 56px,
+    auto;
+}
+
+.site-background-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(2, 5, 9, 0.16), rgba(2, 5, 9, 0.34)),
+    radial-gradient(
+      circle at 72% 28%,
+      rgba(32, 0, 18, 0.08),
+      rgba(0, 0, 0, 0.16) 68%
+    );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #343434;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Focus & Reduced Motion */
+:focus-visible {
+  outline: 1px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4,
+  .hero-enter-5,
+  .hero-enter-6,
+  .mk-bob,
+  .mk-orbit-1,
+  .mk-orbit-2,
+  .mk-orbit-3,
+  .mk-relic-spin,
+  .mk-eclipse-veil,
+  .mk-eclipse-prism,
+  .mk-modal-enter,
+  .site-background-video {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
