@@ -45,12 +45,13 @@ const ABOUT = {
   eyebrow: "DOSSIER // 01",
   heading: "PROFIL & LATAR BELAKANG",
   intro:
-    "Saya fokus membangun infrastruktur yang aman, terotomasi, dan tahan uji—menggabungkan prinsip DevOps dengan pertahanan keamanan siber.",
+    "Saya memandang cloud, jaringan, dan keamanan siber layaknya seorang arsitek sistem—mengamankan trafik VPS lewat Caddy reverse proxy dengan HTTPS otomatis, hingga tersisa struktur, ketahanan, dan kejelasan.",
   journey:
-    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya terbiasa mengelola VPS Linux, reverse proxy Caddy dengan SSL/TLS otomatis, firewall UFW, serta latihan keamanan web di PortSwigger, TryHackMe, dan Hack The Box.",
+    "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya berpengalaman mengelola server VPS Linux, serta melakukan latihan laboratorium keamanan web dan pemrograman di PortSwigger, SideMe, dan TryHackMe.",
   focus:
-    "Fokus saya mencakup deployment server yang rapi, monitoring dan hardening sistem Linux, otomasi skrip Python/Rust, serta pengujian kerentanan aplikasi web.",
-  philosophy: "Given enough eyeballs, all bugs are shallow — Hukum Linus (Eric S. Raymond / Linus Torvalds)",
+    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native, serta antarmuka React dan Tailwind CSS yang terstruktur.",
+  philosophy:
+    "Given enough eyeballs, all bugs are shallow — Hukum Linus (Eric S. Raymond / Linus Torvalds)",
 };
 
 const CERTIFICATIONS = [
