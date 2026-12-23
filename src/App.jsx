@@ -49,7 +49,7 @@ const ABOUT = {
   journey:
     "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya berpengalaman mengelola server VPS Linux, serta melakukan latihan laboratorium keamanan web dan pemrograman di PortSwigger, SideMe, dan TryHackMe.",
   focus:
-    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native, serta antarmuka React dan Tailwind CSS yang terstruktur.",
+    "Fokus saya adalah mengintegrasikan infrastruktur dengan pengembangan perangkat lunak, meliputi bot otomatisasi Python, REST API berbasis Flask/Gunicorn, aplikasi Android Kotlin native dengan backend Rust, serta antarmuka React dan Tailwind CSS yang terstruktur.",
   philosophy:
     "Given enough eyeballs, all bugs are shallow — Hukum Linus (Eric S. Raymond / Linus Torvalds)",
 };
