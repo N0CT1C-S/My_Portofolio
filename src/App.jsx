@@ -50,8 +50,7 @@ const ABOUT = {
     "Saya Muhammad Sabilillah Ramadhan, siswa kelas XI SMK As-Salafiyah Plumbon jurusan Teknik Komputer dan Jaringan (TKJ) di Cirebon, Indonesia. Saya terbiasa mengelola VPS Linux, reverse proxy Nginx dengan SSL/TLS, firewall UFW, serta latihan keamanan web di PortSwigger, TryHackMe, dan Hack The Box.",
   focus:
     "Fokus saya mencakup deployment server yang rapi, monitoring dan hardening sistem Linux, otomasi skrip Python/Rust, serta pengujian kerentanan aplikasi web.",
-  philosophy:
-    "Keamanan dan otomasi bukan tambahan di akhir—keduanya adalah fondasi utama dari sistem yang andal.",
+  philosophy: "Given enough eyeballs, all bugs are shallow — Hukum Linus (Eric S. Raymond / Linus Torvalds)",
 };
 
 const CERTIFICATIONS = [
@@ -3223,7 +3222,7 @@ export default function App() {
                     className="text-[11px] uppercase tracking-editorial"
                     style={{ color: "var(--accent-gold)" }}
                   >
-                    Filosofi Pribadi
+                    Filosofi — Hukum Linus
                   </p>
                   <p className="mt-2 font-display text-lg leading-relaxed">
                     &ldquo;{ABOUT.philosophy}&rdquo;
