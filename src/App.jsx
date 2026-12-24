@@ -3207,7 +3207,7 @@ export default function App() {
                     Filosofi Pribadi
                   </p>
                   <p className="mt-2 font-display text-lg leading-relaxed">
-                    &ldquo;Talk is cheap. Show me the code. — Linus Torvalds&rdquo;
+                    &ldquo;Free software is a matter of liberty, not price. To understand the concept, you should think of 'free' as in 'free speech,' not as in 'free beer.' — Richard Stallman&rdquo;
                   </p>
                 </blockquote>
               </div>
@@ -3234,7 +3234,7 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Kredensial terverifikasi.
+                Kumpulan sertifikasi resmi di bidang jaringan, keamanan siber, dan cloud.
               </p>
             </div>
 
