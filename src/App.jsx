@@ -1918,7 +1918,7 @@ function HeroRelic3D({ isLight, persona, spinKey, pointer }) {
                 isLight
                   ? "/images/Ksatria%20Bulan.jpg"
                   : isJake
-                    ? "/profile/jack-lockley_profile.jpg"
+                    ? "/profile/jack_2.jpg"
                     : isSabil
                       ? "/profile/kucing%20(2).jpg"
                     : "/profile/moonight.jpg"
@@ -2735,7 +2735,7 @@ export default function App() {
             const frames = [
               { src: "/profile/moonight.jpg", label: "MOON KNIGHT" },
               { src: "/images/Ksatria%20Bulan.jpg", label: "MR. KNIGHT" },
-              { src: "/profile/jack-lockley_profile.jpg", label: "JAKE LOCKLEY" },
+              { src: "/profile/jack_2.jpg", label: "JAKE LOCKLEY" },
               { src: "/profile/kucing%20(2).jpg", label: "SABIL" },
             ];
             const active = frames[bootFrame % frames.length];
@@ -3178,7 +3178,7 @@ export default function App() {
                           isLight
                             ? "/images/Ksatria%20Bulan.jpg"
                             : isJake
-                              ? "/profile/jack-lockley_profile.jpg"
+                              ? "/profile/jack_2.jpg"
                               : isSabil
                                 ? "/profile/kucing%20(2).jpg"
                               : "/profile/moonight.jpg"
