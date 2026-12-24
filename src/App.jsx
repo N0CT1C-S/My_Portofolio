@@ -2923,10 +2923,7 @@ export default function App() {
                   style={{ color: "var(--accent-gold)" }}
                 />
               ) : isSabil ? (
-                <Terminal
-                  className="h-3.5 w-3.5"
-                  style={{ color: "var(--accent-gold)" }}
-                />
+                <span className="font-display text-sm font-semibold leading-none" style={{ color: "var(--accent-gold)" }}>Σ</span>
               ) : (
                 <Moon
                   className="h-3.5 w-3.5"
@@ -3021,12 +3018,6 @@ export default function App() {
                     className="group flex items-center justify-between py-3.5 font-display text-sm uppercase tracking-editorial transition-all duration-300 hover:pl-2 hover:text-[var(--accent-gold)]"
                   >
                     <span>{item.label}</span>
-                    <span
-                      className="font-sans text-[10px] transition-transform duration-300 group-hover:translate-x-1"
-                      style={{ color: "var(--accent-gold)" }}
-                    >
-                      0{idx + 1}
-                    </span>
                   </a>
                 </li>
               ))}
