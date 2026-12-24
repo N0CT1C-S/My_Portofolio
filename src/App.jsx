@@ -3207,7 +3207,7 @@ export default function App() {
                     Filosofi Pribadi
                   </p>
                   <p className="mt-2 font-display text-lg leading-relaxed">
-                    &ldquo;{ABOUT.philosophy}&rdquo;
+                    &ldquo;Talk is cheap. Show me the code. — Linus Torvalds&rdquo;
                   </p>
                 </blockquote>
               </div>
