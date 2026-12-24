@@ -3195,6 +3195,21 @@ export default function App() {
                   <p>{ABOUT.journey}</p>
                   <p>{ABOUT.focus}</p>
                 </div>
+
+                <blockquote
+                  className="mt-9 border-l-2 pl-6"
+                  style={{ borderColor: "var(--accent-gold)" }}
+                >
+                  <p
+                    className="text-[11px] uppercase tracking-editorial"
+                    style={{ color: "var(--accent-gold)" }}
+                  >
+                    Filosofi Pribadi
+                  </p>
+                  <p className="mt-2 font-display text-lg leading-relaxed">
+                    &ldquo;{ABOUT.philosophy}&rdquo;
+                  </p>
+                </blockquote>
               </div>
             </div>
           </div>
