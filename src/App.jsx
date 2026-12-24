@@ -3207,7 +3207,7 @@ export default function App() {
                     Filosofi Pribadi
                   </p>
                   <p className="mt-2 font-display text-lg leading-relaxed">
-                    &ldquo;Free software is a matter of liberty, not price. To understand the concept, you should think of 'free' as in 'free speech,' not as in 'free beer.' — Richard Stallman&rdquo;
+                    &ldquo;Given enough eyeballs, all bugs are shallow. — Linus Torvalds&rdquo;
                   </p>
                 </blockquote>
               </div>
