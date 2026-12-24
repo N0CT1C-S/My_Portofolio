@@ -3234,7 +3234,7 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Setiap kartu membuka rincian dan pratinjau dokumen
+                Pilih kartu untuk melihat rincian dan pratinjau dokumen
                 sertifikat.
               </p>
             </div>
