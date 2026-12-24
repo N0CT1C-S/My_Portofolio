@@ -3219,7 +3219,7 @@ export default function App() {
                 className="max-w-sm text-sm leading-6 md:text-right"
                 style={{ color: "var(--text-muted)" }}
               >
-                Sertifikat.
+                Kredensial terverifikasi.
               </p>
             </div>
 
