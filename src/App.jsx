@@ -764,7 +764,7 @@ function CommandTerminal({
           "ls projects         - daftar proyek selesai",
           "certs               - daftar sertifikat & kredensial",
           "skills              - daftar keahlian inti",
-          "theme <mode>        - moon | mr | fufufafa",
+          "theme <mode>        - moon | mr | jake | sabil",
           "cd <section>        - home | about | certs | skills | projects | contact",
           "email               - salin email ke clipboard",
           "nmap                - scan simulasi port target",
@@ -799,7 +799,7 @@ function CommandTerminal({
       });
     } else if (lower.startsWith("theme ")) {
       const target = lower.replace("theme ", "").trim();
-      if (["moon", "mr", "fufufafa"].includes(target)) {
+      if (["moon", "mr", "jake", "sabil"].includes(target)) {
         onSetPersona(target);
         out.push({
           type: "res",
@@ -808,7 +808,7 @@ function CommandTerminal({
       } else {
         out.push({
           type: "err",
-          text: "Mode tidak valid. Pilihan: moon, mr, fufufafa.",
+          text: "Mode tidak valid. Pilihan: moon, mr, jake, sabil.",
         });
       }
     } else if (lower.startsWith("cd ")) {
@@ -951,7 +951,7 @@ function CommandTerminal({
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Masukkan perintah (help, whoami, ls projects, theme fufufafa)..."
+            placeholder="Masukkan perintah (help, whoami, ls projects, theme jake)..."
             className="w-full bg-transparent text-xs outline-none"
             style={{ color: "var(--text-primary)" }}
           />
@@ -1194,11 +1194,14 @@ function InstagramIcon({ className = "h-4 w-4" }) {
 }
 
 function MoonLogo({ isLight, persona, className = "h-6 w-6" }) {
-  const isFufufafa = persona === "fufufafa";
+  const isJake = persona === "jake";
+  const isSabil = persona === "sabil";
   const src = isLight
     ? "/images/mr_knight_atas_home.png"
-    : isFufufafa
+    : isJake
       ? "/profile/kucing%20(2).jpg"
+      : isSabil
+        ? "/profile/kucing%20(2).jpg"
       : "/images/atas_home.jpg";
 
   return (
@@ -1207,7 +1210,7 @@ function MoonLogo({ isLight, persona, className = "h-6 w-6" }) {
       alt="Logo"
       className={`${className} rounded-full object-cover border transition-all duration-300`}
       style={{
-        borderColor: isLight ? "#9E7C3E" : isFufufafa ? "#E05263" : "#B99A61",
+        borderColor: isLight ? "#9E7C3E" : isJake ? "#7C93B0" : isSabil ? "#E5E5E5" : "#B99A61",
       }}
     />
   );
@@ -1295,13 +1298,16 @@ function StarfieldParticles({ isLight, persona }) {
     const linkDist = isMobile ? 110 : 145;
     const mouseDist = isMobile ? 120 : 175;
     const mouse = { x: -9999, y: -9999 };
-    const isFufufafa = persona === "fufufafa";
+    const isJake = persona === "jake";
+  const isSabil = persona === "sabil";
 
     const nodeColor = isLight ? "20,22,26" : "216,220,232";
     const accentColor = isLight
       ? "158,124,62"
-      : isFufufafa
-        ? "224,82,99"
+      : isJake
+        ? "124,147,176"
+        : isSabil
+          ? "212,212,212"
         : "185,154,97";
 
     const nodes = Array.from({ length: count }, (_, i) => ({
@@ -1813,9 +1819,10 @@ function MoonKnightHeroArt({ isLight, className = "" }) {
 }
 
 function HeroRelic3D({ isLight, persona, spinKey, pointer }) {
-  const isFufufafa = persona === "fufufafa";
+  const isJake = persona === "jake";
+  const isSabil = persona === "sabil";
   const ringBorder = isLight ? "rgba(20,22,26,0.22)" : "rgba(216,220,232,0.24)";
-  const gold = isLight ? "#9E7C3E" : isFufufafa ? "#E05263" : "#B99A61";
+  const gold = isLight ? "#9E7C3E" : isJake ? "#7C93B0" : isSabil ? "#E5E5E5" : "#B99A61";
   const tiltX = pointer.y * -14;
   const tiltY = pointer.x * 18;
 
@@ -1910,12 +1917,14 @@ function HeroRelic3D({ isLight, persona, spinKey, pointer }) {
               src={
                 isLight
                   ? "/images/Ksatria%20Bulan.jpg"
-                  : isFufufafa
+                  : isJake
                     ? "/profile/kucing%20(2).jpg"
+                    : isSabil
+                      ? "/profile/kucing%20(2).jpg"
                     : "/profile/moonight.jpg"
               }
               alt={
-                isLight ? "Mr. Knight" : isFufufafa ? "Fufufafa" : "Moon Knight"
+                isLight ? "Mr. Knight" : isJake ? "Jake Lockley" : isSabil ? "Sabil" : "Moon Knight"
               }
               className="h-full w-full rounded-full object-cover object-center border"
               style={{
@@ -1942,7 +1951,7 @@ function HeroRelic3D({ isLight, persona, spinKey, pointer }) {
               color: gold,
             }}
           >
-            {isLight ? "MR. KNIGHT" : isFufufafa ? "FUFUFAFA" : "MOON KNIGHT"}
+            {isLight ? "MR. KNIGHT" : isJake ? "JAKE LOCKLEY" : isSabil ? "SABIL" : "MOON KNIGHT"}
           </span>
         </div>
       </div>
@@ -2281,7 +2290,8 @@ export default function App() {
     }
   };
   const isLight = persona === "mr";
-  const isFufufafa = persona === "fufufafa";
+  const isJake = persona === "jake";
+  const isSabil = persona === "sabil";
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -2426,7 +2436,7 @@ export default function App() {
   }, []);
 
   const togglePersona = () => {
-    const order = ["moon", "mr", "fufufafa"];
+    const order = ["moon", "mr", "jake", "sabil"];
     const next = order[(order.indexOf(persona) + 1) % order.length];
     playPersonaSound(next);
     setTransitionTarget(next);
@@ -2493,17 +2503,30 @@ export default function App() {
           --hero-fade: #F6F5F1;
         }
 
-        .mk-root[data-persona="fufufafa"] {
-          --bg-primary: #0B0A0C;
-          --bg-surface: #151218;
-          --bg-band: rgba(21, 18, 24, 0.5);
-          --bg-nav: rgba(11, 10, 12, 0.88);
-          --text-primary: #F1EEF5;
-          --text-muted: #9A92A6;
-          --accent-gold: #E05263;
-          --border-moon: rgba(241, 238, 245, 0.14);
-          --bracket-color: rgba(224, 82, 99, 0.65);
-          --hero-fade: #0B0A0C;
+        .mk-root[data-persona="jake"] {
+          --bg-primary: #0C0F14;
+          --bg-surface: #141923;
+          --bg-band: rgba(20, 25, 35, 0.52);
+          --bg-nav: rgba(12, 15, 20, 0.88);
+          --text-primary: #E6EAF2;
+          --text-muted: #8B95A8;
+          --accent-gold: #7C93B0;
+          --border-moon: rgba(230, 234, 242, 0.15);
+          --bracket-color: rgba(124, 147, 176, 0.65);
+          --hero-fade: #0C0F14;
+        }
+
+        .mk-root[data-persona="sabil"] {
+          --bg-primary: #0A0A0A;
+          --bg-surface: #141414;
+          --bg-band: rgba(20, 20, 20, 0.55);
+          --bg-nav: rgba(10, 10, 10, 0.9);
+          --text-primary: #F5F5F5;
+          --text-muted: #A3A3A3;
+          --accent-gold: #E5E5E5;
+          --border-moon: rgba(245, 245, 245, 0.16);
+          --bracket-color: rgba(229, 229, 229, 0.6);
+          --hero-fade: #0A0A0A;
         }
 
         html {
@@ -2712,7 +2735,8 @@ export default function App() {
             const frames = [
               { src: "/profile/moonight.jpg", label: "MOON KNIGHT" },
               { src: "/images/Ksatria%20Bulan.jpg", label: "MR. KNIGHT" },
-              { src: "/profile/kucing%20(2).jpg", label: "FUFUFAFA" },
+              { src: "/profile/kucing%20(2).jpg", label: "JAKE LOCKLEY" },
+              { src: "/profile/kucing%20(2).jpg", label: "SABIL" },
             ];
             const active = frames[bootFrame % frames.length];
             return (
@@ -2879,7 +2903,7 @@ export default function App() {
             <button
               type="button"
               onClick={togglePersona}
-              aria-label={`Switch persona from ${isLight ? "Mr. Knight" : isFufufafa ? "Fufufafa" : "Moon Knight"}`}
+              aria-label={`Switch persona from ${isLight ? "Mr. Knight" : isJake ? "Jake Lockley" : isSabil ? "Sabil" : "Moon Knight"}`}
               className="flex items-center justify-center gap-2 border px-3 py-2 text-[10px] font-medium uppercase tracking-[0.18em] transition-colors duration-300 hover:border-[var(--accent-gold)] hover:text-[var(--accent-gold)] sm:w-[150px]"
               style={{
                 backgroundColor: isLight ? "#FFFFFF" : "rgba(17,19,26,0.85)",
@@ -2892,7 +2916,7 @@ export default function App() {
                   className="h-3.5 w-3.5"
                   style={{ color: "var(--accent-gold)" }}
                 />
-              ) : isFufufafa ? (
+              ) : isJake || isSabil ? (
                 <Terminal
                   className="h-3.5 w-3.5"
                   style={{ color: "var(--accent-gold)" }}
@@ -2906,8 +2930,10 @@ export default function App() {
               <span className="hidden sm:inline">
                 {isLight
                   ? "MR. KNIGHT"
-                  : isFufufafa
-                    ? "FUFUFAFA"
+                  : isJake
+                    ? "JAKE LOCKLEY"
+                    : isSabil
+                      ? "SABIL"
                     : "MOON KNIGHT"}
               </span>
             </button>
@@ -3151,15 +3177,19 @@ export default function App() {
                         src={
                           isLight
                             ? "/images/Ksatria%20Bulan.jpg"
-                            : isFufufafa
+                            : isJake
                               ? "/profile/kucing%20(2).jpg"
+                              : isSabil
+                                ? "/profile/kucing%20(2).jpg"
                               : "/profile/moonight.jpg"
                         }
                         alt={
                           isLight
                             ? "Mr. Knight Portrait"
-                            : isFufufafa
-                              ? "Fufufafa Portrait"
+                            : isJake
+                              ? "Jake Lockley Portrait"
+                              : isSabil
+                                ? "Sabil Portrait"
                               : "Moon Knight Portrait"
                         }
                         className="h-full w-full object-cover object-center transition-all duration-500"
@@ -3172,8 +3202,10 @@ export default function App() {
                       <span style={{ color: "var(--accent-gold)" }}>
                         {isLight
                           ? "MR. KNIGHT"
-                          : isFufufafa
-                            ? "FUFUFAFA"
+                          : isJake
+                            ? "JAKE LOCKLEY"
+                            : isSabil
+                              ? "SABIL"
                             : "MOON KNIGHT"}
                       </span>
                     </div>
