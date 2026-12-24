@@ -15,6 +15,7 @@ import {
   Shield,
   Sun,
   Terminal,
+  Skull,
   Volume2,
   VolumeX,
   X,
@@ -2916,7 +2917,12 @@ export default function App() {
                   className="h-3.5 w-3.5"
                   style={{ color: "var(--accent-gold)" }}
                 />
-              ) : isJake || isSabil ? (
+              ) : isJake ? (
+                <Skull
+                  className="h-3.5 w-3.5"
+                  style={{ color: "var(--accent-gold)" }}
+                />
+              ) : isSabil ? (
                 <Terminal
                   className="h-3.5 w-3.5"
                   style={{ color: "var(--accent-gold)" }}
